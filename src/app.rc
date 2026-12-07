@@ -6,7 +6,7 @@
 
 1 24 "app.manifest"
 
-IDI_APP ICON "../assets/OpenChatMix.ico"
+IDI_APP ICON "../assets/openSteel.ico"
 
 VS_VERSION_INFO VERSIONINFO
 FILEVERSION APP_VERSION_MAJOR, APP_VERSION_MINOR, APP_VERSION_PATCH, 0

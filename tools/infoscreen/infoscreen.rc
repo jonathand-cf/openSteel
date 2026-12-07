@@ -3,7 +3,7 @@
 #include <windows.h>
 #include "../../src/version.h"
 
-1 ICON "../../assets/OpenChatMix.ico"
+1 ICON "../../assets/openSteel.ico"
 
 // The settings OpenChatMix's panel shows for this add-on; the program reads its defaults from here too.
 OPENCHATMIX_OPTIONS RCDATA "options.json"

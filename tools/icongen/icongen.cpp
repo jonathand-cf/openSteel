@@ -23,18 +23,19 @@ constexpr UINT kIconSizes[] = {16, 20, 24, 32, 40, 48, 64, 96, 128, 256};
 constexpr UINT kPreviewSizes[] = {256, 512};
 constexpr UINT kStripSizes[] = {16, 20, 24, 32, 48, 64, 128};
 
-// Artwork geometry in a 256x256 design space. The headphones are centered on (128, 128):
-// they span x 30..226 and y 46..210.
+// Artwork geometry in a 256x256 design space.
 constexpr float kCenterX = 128.0f;
-constexpr float kBandY = 132.0f;  // Center of the headband arc.
-constexpr float kBandRadius = 72.0f;
-constexpr float kBandWidth = 28.0f;
-constexpr float kCompactBandWidth = 34.0f;  // Thicker band so it survives at 16-24 px.
-constexpr float kCupWidth = 52.0f;
-constexpr float kCupTop = kBandY - 8.0f;
-constexpr float kCupBottom = kBandY + 78.0f;
-constexpr float kCupRadius = 24.0f;
 constexpr float kTileRadius = 58.0f;
+constexpr float kBandTop = 48.0f;
+constexpr float kBandLeft = 38.0f;
+constexpr float kBandRight = 218.0f;
+constexpr float kBandBottom = 166.0f;
+constexpr float kBandWidth = 22.0f;
+constexpr float kCompactBandWidth = 28.0f;
+constexpr float kCupWidth = 58.0f;
+constexpr float kCupTop = 118.0f;
+constexpr float kCupBottom = 210.0f;
+constexpr float kCupRadius = 28.0f;
 
 D2D1_COLOR_F Rgb(uint32_t rgb, float alpha = 1.0f) {
     return {((rgb >> 16) & 0xFF) / 255.0f, ((rgb >> 8) & 0xFF) / 255.0f, (rgb & 0xFF) / 255.0f, alpha};
@@ -50,54 +51,98 @@ ComPtr<ID2D1LinearGradientBrush> Gradient(ID2D1RenderTarget* target, D2D1_POINT_
     return brush;
 }
 
-// A warm dark tile, a headband and two ear cups in the Game (orange) and Chat (blue) colors,
-// with a balance slider between the cups at larger sizes.
+// A deep glass tile, a bright headset and warm/cool Game/Chat ear cups.
+// A small balance control makes the icon read as an audio mixer rather than generic headphones.
 void DrawIcon(ID2D1Factory* factory, ID2D1RenderTarget* target, UINT size, D2D1_POINT_2F origin) {
     const float scale = size / 256.0f;
     target->SetTransform(D2D1::Matrix3x2F::Scale(scale, scale) * D2D1::Matrix3x2F::Translation(origin.x, origin.y));
     const bool compact = size <= 24;
 
-    auto tile = Gradient(target, {0.0f, 0.0f}, {0.0f, 256.0f}, Rgb(0x3A2A20), Rgb(0x1A120D));
+    auto tile = Gradient(target, {38.0f, 18.0f}, {218.0f, 238.0f}, Rgb(0x28364C), Rgb(0x090D14));
     target->FillRoundedRectangle(D2D1::RoundedRect({0.0f, 0.0f, 256.0f, 256.0f}, kTileRadius, kTileRadius),
                                  tile.Get());
 
-    // The band runs down into both cups so it reads as one connected headset.
-    const float bandLeft = kCenterX - kBandRadius;
-    const float bandRight = kCenterX + kBandRadius;
+    ComPtr<ID2D1SolidColorBrush> tileBorder;
+    target->CreateSolidColorBrush(Rgb(0xA7C5E8, 0.20f), &tileBorder);
+    target->DrawRoundedRectangle(D2D1::RoundedRect({4.0f, 4.0f, 252.0f, 252.0f}, kTileRadius - 4.0f, kTileRadius - 4.0f),
+                                 tileBorder.Get(), 3.0f);
+
+    // Soft reflected light across the glass, kept subtle so the mark remains legible at small sizes.
+    auto sheen = Gradient(target, {0.0f, 18.0f}, {0.0f, 138.0f}, Rgb(0xFFFFFF, 0.11f), Rgb(0xFFFFFF, 0.0f));
+    target->FillRoundedRectangle(D2D1::RoundedRect({12.0f, 12.0f, 244.0f, 138.0f}, 46.0f, 46.0f), sheen.Get());
+
+    // A continuous modern headband, with a thicker compact treatment for tiny Windows icons.
     ComPtr<ID2D1PathGeometry> band;
     factory->CreatePathGeometry(&band);
     ComPtr<ID2D1GeometrySink> sink;
     band->Open(&sink);
-    sink->BeginFigure({bandLeft, kCupTop + 30.0f}, D2D1_FIGURE_BEGIN_HOLLOW);
-    sink->AddLine({bandLeft, kBandY});
-    sink->AddArc(D2D1::ArcSegment({bandRight, kBandY}, {kBandRadius, kBandRadius}, 0.0f, D2D1_SWEEP_DIRECTION_CLOCKWISE,
-                                  D2D1_ARC_SIZE_SMALL));
-    sink->AddLine({bandRight, kCupTop + 30.0f});
+    sink->BeginFigure({kBandLeft + 18.0f, kBandBottom}, D2D1_FIGURE_BEGIN_HOLLOW);
+    sink->AddLine({kBandLeft + 18.0f, 116.0f});
+    sink->AddArc(D2D1::ArcSegment({kBandRight - 18.0f, 116.0f}, {90.0f, 68.0f}, 0.0f,
+                                  D2D1_SWEEP_DIRECTION_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
+    sink->AddLine({kBandRight - 18.0f, kBandBottom});
     sink->EndFigure(D2D1_FIGURE_END_OPEN);
     sink->Close();
     ComPtr<ID2D1StrokeStyle> round;
     factory->CreateStrokeStyle(D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
                                                            D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND),
                                nullptr, 0, &round);
-    ComPtr<ID2D1SolidColorBrush> light;
-    target->CreateSolidColorBrush(Rgb(0xF3E3DB), &light);
-    target->DrawGeometry(band.Get(), light.Get(), compact ? kCompactBandWidth : kBandWidth, round.Get());
+    ComPtr<ID2D1SolidColorBrush> pearlShadow;
+    target->CreateSolidColorBrush(Rgb(0x5D6A7A), &pearlShadow);
+    target->DrawGeometry(band.Get(), pearlShadow.Get(), compact ? kCompactBandWidth + 5.0f : kBandWidth + 5.0f,
+                         round.Get());
+    ComPtr<ID2D1SolidColorBrush> pearl;
+    target->CreateSolidColorBrush(Rgb(0xF5F8FC), &pearl);
+    target->DrawGeometry(band.Get(), pearl.Get(), compact ? kCompactBandWidth : kBandWidth, round.Get());
 
-    const D2D1_RECT_F leftCup{bandLeft - kCupWidth / 2.0f, kCupTop, bandLeft + kCupWidth / 2.0f, kCupBottom};
-    const D2D1_RECT_F rightCup{bandRight - kCupWidth / 2.0f, kCupTop, bandRight + kCupWidth / 2.0f, kCupBottom};
-    auto game = Gradient(target, {0.0f, kCupTop}, {0.0f, kCupBottom}, Rgb(0xFFA463), Rgb(0xFF6F12));
-    auto chat = Gradient(target, {0.0f, kCupTop}, {0.0f, kCupBottom}, Rgb(0x8BC7FF), Rgb(0x2A86FF));
+    const float leftX = kBandLeft + 18.0f;
+    const float rightX = kBandRight - 18.0f;
+    const D2D1_RECT_F leftCup{leftX - kCupWidth / 2.0f, kCupTop, leftX + kCupWidth / 2.0f, kCupBottom};
+    const D2D1_RECT_F rightCup{rightX - kCupWidth / 2.0f, kCupTop, rightX + kCupWidth / 2.0f, kCupBottom};
+    auto game = Gradient(target, {leftCup.left, kCupTop}, {leftCup.right, kCupBottom}, Rgb(0xFFC18A), Rgb(0xFF7417));
+    auto chat = Gradient(target, {rightCup.left, kCupTop}, {rightCup.right, kCupBottom}, Rgb(0xA7D8FF), Rgb(0x3978FF));
+
+    ComPtr<ID2D1SolidColorBrush> cupShadow;
+    target->CreateSolidColorBrush(Rgb(0x000000, 0.42f), &cupShadow);
+    target->FillRoundedRectangle(D2D1::RoundedRect(
+                                     {leftCup.left + 3.0f, leftCup.top + 7.0f, leftCup.right + 3.0f, leftCup.bottom + 7.0f},
+                                     kCupRadius, kCupRadius),
+                                 cupShadow.Get());
+    target->FillRoundedRectangle(D2D1::RoundedRect(
+                                     {rightCup.left + 3.0f, rightCup.top + 7.0f, rightCup.right + 3.0f, rightCup.bottom + 7.0f},
+                                     kCupRadius, kCupRadius),
+                                 cupShadow.Get());
     target->FillRoundedRectangle(D2D1::RoundedRect(leftCup, kCupRadius, kCupRadius), game.Get());
     target->FillRoundedRectangle(D2D1::RoundedRect(rightCup, kCupRadius, kCupRadius), chat.Get());
 
+    // Inner highlights give the cups depth without compromising the flat icon silhouette.
+    ComPtr<ID2D1SolidColorBrush> cupHighlight;
+    target->CreateSolidColorBrush(Rgb(0xFFFFFF, 0.24f), &cupHighlight);
+    target->DrawRoundedRectangle(D2D1::RoundedRect(
+                                     {leftCup.left + 7.0f, leftCup.top + 7.0f, leftCup.right - 7.0f, leftCup.bottom - 7.0f},
+                                     kCupRadius - 7.0f, kCupRadius - 7.0f),
+                                 cupHighlight.Get(), 3.0f);
+    target->DrawRoundedRectangle(D2D1::RoundedRect(
+                                     {rightCup.left + 7.0f, rightCup.top + 7.0f, rightCup.right - 7.0f, rightCup.bottom - 7.0f},
+                                     kCupRadius - 7.0f, kCupRadius - 7.0f),
+                                 cupHighlight.Get(), 3.0f);
+
     if (size >= 48) {
-        const float sliderY = kCupBottom - 26.0f;
-        ComPtr<ID2D1SolidColorBrush> track;
-        target->CreateSolidColorBrush(Rgb(0xF3E3DB, 0.35f), &track);
+        const float sliderY = 164.0f;
+        ComPtr<ID2D1SolidColorBrush> trackShadow;
+        target->CreateSolidColorBrush(Rgb(0x000000, 0.35f), &trackShadow);
         target->FillRoundedRectangle(
-            D2D1::RoundedRect({kCenterX - 26.0f, sliderY - 4.0f, kCenterX + 26.0f, sliderY + 4.0f}, 4.0f, 4.0f),
-            track.Get());
-        target->FillEllipse(D2D1::Ellipse({kCenterX + 10.0f, sliderY}, 9.0f, 9.0f), light.Get());
+            D2D1::RoundedRect({kCenterX - 42.0f, sliderY - 5.0f, kCenterX + 42.0f, sliderY + 5.0f}, 5.0f, 5.0f),
+            trackShadow.Get());
+        auto balance = Gradient(target, {kCenterX - 42.0f, sliderY}, {kCenterX + 42.0f, sliderY},
+                                 Rgb(0xFF9B52), Rgb(0x82C2FF));
+        target->FillRoundedRectangle(
+            D2D1::RoundedRect({kCenterX - 42.0f, sliderY - 4.0f, kCenterX + 42.0f, sliderY + 4.0f}, 4.0f, 4.0f),
+            balance.Get());
+        target->FillEllipse(D2D1::Ellipse({kCenterX + 8.0f, sliderY}, 10.0f, 10.0f), pearl.Get());
+        ComPtr<ID2D1SolidColorBrush> knob;
+        target->CreateSolidColorBrush(Rgb(0x1A2433), &knob);
+        target->FillEllipse(D2D1::Ellipse({kCenterX + 8.0f, sliderY}, 4.0f, 4.0f), knob.Get());
     }
 }
 
@@ -250,12 +295,12 @@ int wmain(int argc, wchar_t** argv) {
         for (const auto& frame : frames) {
             icon.insert(icon.end(), frame.begin(), frame.end());
         }
-        if (!WriteFileBytes(directory + L"\\OpenChatMix.ico", icon)) {
+        if (!WriteFileBytes(directory + L"\\openSteel.ico", icon)) {
             std::fwprintf(stderr, L"cannot write icon\n");
             return 1;
         }
         for (const UINT size : kPreviewSizes) {
-            WriteFileBytes(directory + L"\\OpenChatMix-" + std::to_wstring(size) + L".png",
+            WriteFileBytes(directory + L"\\openSteel-" + std::to_wstring(size) + L".png",
                            RenderIconPng(factory.Get(), wic.Get(), size));
         }
         if (argc > 2) {

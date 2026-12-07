@@ -225,8 +225,9 @@ CIE L*.
 - **Contrast levels.** Standard follows the Material 3 tones, except the light `secondaryContainer`:
   tone 86 instead of 90, because tiles are translucent over a usually bright backdrop, where 90 would
   vanish against them. Medium and high move text, outlines and containers further from their surfaces
-  and make the page and tiles less translucent (`surfaceAlpha` / `tileAlpha` .62 / .72, .80 / .86 and
-  solid).
+  and make the page and tiles less translucent. Dark surfaces use near-black page and container tones;
+  standard, medium and high use progressively more opaque (`surfaceAlpha` / `tileAlpha` .78 / .84,
+  .90 / .94 and solid).
 
 | Role                                          | Use                                                     |
 |-----------------------------------------------|---------------------------------------------------------|

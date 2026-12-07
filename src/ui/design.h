@@ -78,8 +78,9 @@ inline constexpr float kRadiusButtonGroupInner = kRadiusSmall;
 inline constexpr float kRadiusButtonGroupPressed = kRadiusExtraSmall;
 
 // ---- Surfaces ------------------------------------------------------------------------------------------
-// The page surface over the acrylic or mica backdrop and tiles over the page are translucent: 0.62 and
-// 0.72 at standard contrast, less at higher levels. The palette carries them (surfaceAlpha, tileAlpha).
+// The page surface over the acrylic or mica backdrop and tiles over it become more opaque at higher
+// contrast levels. Dark themes use .78/.84 at standard contrast and are closer to black; the palette
+// carries the actual values (surfaceAlpha, tileAlpha).
 
 // ---- States (Material 3 state layers) -----------------------------------------------------------------
 inline constexpr float kHoverOpacity = 0.08f;

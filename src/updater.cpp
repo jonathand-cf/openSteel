@@ -163,6 +163,51 @@ std::optional<UpdateRelease> ParseRelease(const std::string& json) {
     return release;
 }
 
+std::optional<UpdateRelease> ParseLatestRelease(const std::string& json) {
+    const auto root = ParseJson(json);
+    if (!root || root->type != JsonValue::Type::Array) {
+        return std::nullopt;
+    }
+
+    std::optional<UpdateRelease> latest;
+    for (const JsonValue& item : root->array) {
+        if (item.type != JsonValue::Type::Object) {
+            continue;
+        }
+        const JsonValue* draft = item.Find(L"draft");
+        if (draft && draft->type == JsonValue::Type::Bool && draft->boolean) {
+            continue;
+        }
+
+        const JsonValue* tag = item.Find(L"tag_name");
+        const JsonValue* page = item.Find(L"html_url");
+        const JsonValue* assets = item.Find(L"assets");
+        if (!tag || tag->string.empty() || !assets || assets->type != JsonValue::Type::Array) {
+            continue;
+        }
+
+        UpdateRelease candidate;
+        candidate.version = StripV(tag->string);
+        candidate.pageUrl = page ? page->string : L"";
+        for (const JsonValue& asset : assets->array) {
+            const JsonValue* name = asset.Find(L"name");
+            const JsonValue* url = asset.Find(L"browser_download_url");
+            if (!name || !url) {
+                continue;
+            }
+            if (_wcsicmp(name->string.c_str(), kExeAsset) == 0) {
+                candidate.exeUrl = url->string;
+            } else if (_wcsicmp(name->string.c_str(), kSumsAsset) == 0) {
+                candidate.sumsUrl = url->string;
+            }
+        }
+        if (!latest || IsNewerVersion(candidate.version, latest->version)) {
+            latest = std::move(candidate);
+        }
+    }
+    return latest;
+}
+
 std::optional<std::string> Sha256Hex(const std::string& data) {
     BCRYPT_ALG_HANDLE algorithm = nullptr;
     if (!BCRYPT_SUCCESS(BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, nullptr, 0))) {
@@ -372,14 +417,24 @@ void CheckForUpdate(HWND window, UINT message, bool manual) {
     std::thread([window, message, manual] {
         auto result = std::make_unique<UpdateCheckResult>();
         result->manual = manual;
-        const std::wstring url = std::wstring(L"https://api.github.com/repos/") + kUpdateRepository + L"/releases/latest";
-        if (const auto body = HttpGet(url, L"application/vnd.github+json", kMaxJsonBytes)) {
-            if (auto release = ParseRelease(*body)) {
-                result->ok = true;
-                if (IsNewerVersion(release->version, APP_VERSION_WSTRING) && !release->exeUrl.empty()) {
-                    Log("update: %s available", Utf8(release->version).c_str());
-                    result->release = std::move(release);
-                }
+        const std::wstring base =
+            std::wstring(L"https://api.github.com/repos/") + kUpdateRepository + L"/releases";
+        auto body = HttpGet(base + L"/latest", L"application/vnd.github+json", kMaxJsonBytes);
+        std::optional<UpdateRelease> release;
+        if (body) {
+            release = ParseRelease(*body);
+        } else {
+            // /latest intentionally excludes prereleases. The public release list also supports
+            // prerelease-first forks while keeping draft releases out of the update check.
+            if (body = HttpGet(base, L"application/vnd.github+json", kMaxJsonBytes)) {
+                release = ParseLatestRelease(*body);
+            }
+        }
+        if (release) {
+            result->ok = true;
+            if (IsNewerVersion(release->version, APP_VERSION_WSTRING) && !release->exeUrl.empty()) {
+                Log("update: %s available", Utf8(release->version).c_str());
+                result->release = std::move(release);
             }
         }
         if (PostMessageW(window, message, 0, reinterpret_cast<LPARAM>(result.get()))) {
