@@ -184,7 +184,7 @@ struct HeadsetFeatures {
     // repeats counts as switched off, and any other battery as on.
     bool offAtZeroBattery = false;
     unsigned batteryPollMs = 0;          // How often the battery and link are asked for; 0 for the default.
-    bool oled = false;                   // 128x64 display that accepts drawing reports (06 93).
+    bool oled = false;                   // 128x64 display that accepts drawing reports (Nova Pro 06 93, Arctis Pro Wireless D2 AA).
     bool bluetooth = false;              // The battery reply also tells the base station's Bluetooth.
     bool experimental = false;           // Settings written from protocol descriptions only; the tab says so.
     bool volumeKnob = false;             // A knob that sets the volume itself and reports it (07 25).
@@ -198,6 +198,8 @@ struct HeadsetFeatures {
         return which == ExtraEqualizer::Bluetooth ? bluetoothEqualizer : microphoneEqualizer;
     }
     const SettingSpec* FindSetting(uint8_t command) const;
+    // A Choice setting that selects an onboard hardware EQ preset when the headset has no band editor (e.g. 0x1290).
+    const SettingSpec* FindEqPresetSetting() const;
 };
 
 const HeadsetFeatures& FeaturesFor(DeviceFamily family);
@@ -260,6 +262,11 @@ inline constexpr uint8_t kNoiseControlCommand = 0xBD;
 inline constexpr uint8_t kNoiseTransparent = 1;
 inline constexpr uint8_t kNoiseCancelling = 2;
 inline constexpr uint8_t kNoiseCancellingLevel = 0xB8;
+
+// Arctis Pro Wireless (PID 0x1290) hardware EQ preset commands: [0x2E, 0xAA, presetId] then [0x09, 0xAA] to save.
+inline constexpr uint8_t kProWirelessEqPresetCommand = 0x2E;
+inline constexpr uint8_t kProWirelessEqSaveCommand = 0x09;
+inline constexpr uint8_t kProWirelessDelimiter = 0xAA;
 
 // The commands that set the curve, in order: one for a graphic equalizer, three for a parametric one, one feature
 // report (without its report ID) for the Nova Elite, those of every band for a sound chip. preset: the index of the

@@ -881,6 +881,17 @@ const SettingSpec* HeadsetFeatures::FindSetting(uint8_t command) const {
     return nullptr;
 }
 
+const SettingSpec* HeadsetFeatures::FindEqPresetSetting() const {
+    for (const auto& section : sections) {
+        for (const auto& setting : section.settings) {
+            if (setting.label == Text::EqualizerPreset && setting.kind == SettingKind::Choice && !setting.options.empty()) {
+                return &setting;
+            }
+        }
+    }
+    return nullptr;
+}
+
 // The Arctis of before the Nova, as HeadsetControl and the Linux hid-steelseries-arctis driver document them; none
 // is confirmed on a headset yet.
 
@@ -1048,21 +1059,37 @@ const HeadsetFeatures kArctis9{
 };
 
 // Arctis Pro Wireless base station: sidetone 39 AA [0-9], auto-off 3c AA [tens of minutes], 90 AA to keep a setting.
+// Hardware EQ preset: 2e AA [preset_id], persisted immediately with 09 AA.
 // 41 AA is answered with 02 while the headset is off and 04 while it is on, 40 AA with the battery in steps of 0-4.
 constexpr SettingOption kTenMinuteTimeouts[] = {{0, OptNever},     {1, OptNever, 10}, {2, OptNever, 20},
                                                 {3, OptNever, 30}, {6, OptNever, 60}, {9, OptNever, 90}};
+// Hardware EQ preset IDs for PID 0x1290 (verified on base station OLED).
+constexpr SettingOption kProWirelessEqPresets[] = {
+    {0x00, OptOff, 0, L"Balanced"},
+    {0x01, OptOff, 0, L"Immersion"},
+    {0x02, OptOff, 0, L"Performance"},
+    {0x03, OptOff, 0, L"Entertainment"},
+    {0x04, OptOff, 0, L"Music"},
+    {0x05, OptOff, 0, L"Voice"},
+    {0x06, OptOff, 0, L"Profile 1"},
+};
 constexpr SettingSpec kProWirelessMicrophone[] = {
-    {0x39, Sidetone, SettingKind::Slider, 0, 9, {}, 0, 0, SettingWire::Prefixed, 0xAA},
+    {0x39, Sidetone, SettingKind::Slider, 0, 9, {}, 0, 0, SettingWire::Prefixed, kProWirelessDelimiter},
+};
+constexpr SettingSpec kProWirelessSound[] = {
+    {kProWirelessEqPresetCommand, EqualizerPreset, SettingKind::Choice, 0x00, 0x06, kProWirelessEqPresets, 0, 0,
+     SettingWire::Prefixed, kProWirelessDelimiter},
 };
 constexpr SettingSpec kProWirelessPower[] = {
-    {0x3C, AutoOff, SettingKind::Choice, 0, 9, kTenMinuteTimeouts, 0, 0, SettingWire::Prefixed, 0xAA},
+    {0x3C, AutoOff, SettingKind::Choice, 0, 9, kTenMinuteTimeouts, 0, 0, SettingWire::Prefixed, kProWirelessDelimiter},
 };
 constexpr SettingSection kProWirelessSections[] = {
     {Microphone, kProWirelessMicrophone},
+    {Sound, kProWirelessSound},
     {Power, kProWirelessPower},
 };
-constexpr SaveCommand kProWirelessSave[] = {{{0x90, 0xAA}, 2}};
-constexpr uint8_t kProWirelessArgument = 0xAA;
+constexpr SaveCommand kProWirelessSave[] = {{{0x90, kProWirelessDelimiter}, 2}};
+constexpr uint8_t kProWirelessArgument = kProWirelessDelimiter;
 constexpr uint8_t kProWirelessStatus = 0x41;
 constexpr uint8_t kProWirelessBattery = 0x40;
 constexpr uint8_t kProWirelessHeadsetOff = 0x02;
@@ -1075,6 +1102,7 @@ const HeadsetFeatures kArctisProWireless{
     .linkQuery = kProWirelessStatus,
     .queryArgument = kProWirelessArgument,
     .batteryAfterLink = true,
+    .oled = true,
     .experimental = true,
 };
 

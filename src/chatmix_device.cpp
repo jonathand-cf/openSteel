@@ -11,6 +11,8 @@
 
 namespace {
 
+SRWLOCK g_proWirelessHidLock = SRWLOCK_INIT;
+
 constexpr USHORT kCommandUsagePage = 0xFFC0;
 
 // Nova Pro parameters (second byte after report ID 0x06).
@@ -34,6 +36,7 @@ constexpr DWORD kStatusPollMs = 100;
 constexpr DWORD kLegacyPollMs = 250;  // Arctis 7 and 9: the dial only shows in the panel, so a slower poll will do.
 constexpr ULONGLONG kBatteryPollMs = 30000;
 constexpr DWORD kReaderStopTimeoutMs = 2000;
+constexpr USHORT kProWirelessMinOledReport = 1024;  // Full 128x64+ monochrome frame (observed ~1060 bytes on wire).
 
 struct ProtocolLayout {
     int commandInterface;
@@ -130,6 +133,14 @@ uint8_t DacChatMixValue(int level) {
 
 }  // namespace
 
+ProWirelessHidLock::ProWirelessHidLock() {
+    AcquireSRWLockExclusive(&g_proWirelessHidLock);
+}
+
+ProWirelessHidLock::~ProWirelessHidLock() {
+    ReleaseSRWLockExclusive(&g_proWirelessHidLock);
+}
+
 ChatMixDevice::~ChatMixDevice() {
     Close();
 }
@@ -157,6 +168,15 @@ bool ChatMixDevice::Open(HWND notifyWindow, bool chargingCase) {
     }
 
     const ProtocolLayout& layout = LayoutFor(*model);
+    if (LogsInFull(*model)) {
+        for (const auto& hid : interfaces) {
+            if (hid.productId == model->productId) {
+                Log("%ls hid: interface %d, usage %04x:%04x, in %u, out %u, feature %u, path %ls", model->name,
+                    hid.interfaceNumber, hid.usagePage, hid.usage, hid.inputLength, hid.outputLength,
+                    hid.featureLength, hid.path.c_str());
+            }
+        }
+    }
     const DWORD share = FILE_SHARE_READ | FILE_SHARE_WRITE;
     const HidInterface* command = nullptr;
     auto takesCommands = [&](const HidInterface& hid) {
@@ -192,6 +212,78 @@ bool ChatMixDevice::Open(HWND notifyWindow, bool chargingCase) {
         Log("%ls: command interface unavailable, error %lu", model->name, GetLastError());
         Close();
         return false;
+    }
+
+    if (FeaturesFor(model->family).oled) {
+        if (model->protocol == DeviceProtocol::ProWirelessLegacy) {
+            // Pick the collection that can carry a full ~1060-byte 0xD2 OLED report: prefer a large feature report,
+            // then a large output report, preferring the command collection/interface on ties, falling back to command.
+            const HidInterface* display = nullptr;
+            auto pickBest = [&](bool useFeature) {
+                const HidInterface* best = nullptr;
+                for (const auto& hid : interfaces) {
+                    if (hid.productId != model->productId) {
+                        continue;
+                    }
+                    const USHORT length = useFeature ? hid.featureLength : hid.outputLength;
+                    if (length < kProWirelessMinOledReport) {
+                        continue;
+                    }
+                    if (!best) {
+                        best = &hid;
+                        continue;
+                    }
+                    const bool isCmd = hid.path == command->path;
+                    const bool bestIsCmd = best->path == command->path;
+                    if (isCmd != bestIsCmd) {
+                        if (isCmd) {
+                            best = &hid;
+                        }
+                        continue;
+                    }
+                    const bool isCmdIf = hid.interfaceNumber == layout.commandInterface;
+                    const bool bestIsCmdIf = best->interfaceNumber == layout.commandInterface;
+                    if (isCmdIf != bestIsCmdIf) {
+                        if (isCmdIf) {
+                            best = &hid;
+                        }
+                        continue;
+                    }
+                    const USHORT bestLength = useFeature ? best->featureLength : best->outputLength;
+                    if (length > bestLength) {
+                        best = &hid;
+                    }
+                }
+                return best;
+            };
+            display = pickBest(true);
+            if (!display) {
+                display = pickBest(false);
+            }
+            if (!display) {
+                display = command;
+            }
+            display_ = DisplayCollection{display->path,
+                                         display->featureLength,
+                                         display->outputLength,
+                                         layout.reportId,
+                                         display->interfaceNumber,
+                                         display->usagePage,
+                                         display->usage,
+                                         OledProtocol::ProWirelessD2};
+            Log("%ls display (0xD2): interface %d, usage %04x:%04x, out %u, feature %u, path %ls", model->name,
+                display->interfaceNumber, display->usagePage, display->usage, display->outputLength,
+                display->featureLength, display->path.c_str());
+        } else {
+            display_ = DisplayCollection{command->path,
+                                         command->featureLength,
+                                         command->outputLength,
+                                         layout.reportId,
+                                         command->interfaceNumber,
+                                         command->usagePage,
+                                         command->usage,
+                                         OledProtocol::NovaPro};
+        }
     }
 
     for (const auto& hid : interfaces) {
@@ -265,6 +357,7 @@ void ChatMixDevice::Close() {
     }
     commandPath_.clear();
     featureLength_ = 0;
+    display_.reset();
     model_ = nullptr;
 }
 
@@ -329,6 +422,25 @@ bool ChatMixDevice::SendCommand(std::span<const uint8_t> payload) {
     return model_ && Send(payload);
 }
 
+bool ChatMixDevice::SetProWirelessEqPreset(uint8_t presetId) {
+    if (!model_ || model_->protocol != DeviceProtocol::ProWirelessLegacy) {
+        return false;
+    }
+    const uint8_t setPayload[] = {kProWirelessEqPresetCommand, kProWirelessDelimiter, presetId};
+    const uint8_t savePayload[] = {kProWirelessEqSaveCommand, kProWirelessDelimiter};
+    if (!Send(setPayload)) {
+        Log("%ls: EQ preset 0x%02x write (0x2E) failed (out %u)", model_->name, presetId, outputLength_);
+        return false;
+    }
+    Sleep(kCommandGapMs);
+    if (!Send(savePayload)) {
+        Log("%ls: EQ preset 0x%02x save (0x09) failed (out %u)", model_->name, presetId, outputLength_);
+        return false;
+    }
+    Log("%ls: EQ preset 0x%02x applied and saved", model_->name, presetId);
+    return true;
+}
+
 bool ChatMixDevice::SendFeature(std::span<const uint8_t> payload) {
     if (!model_ || command_ == INVALID_HANDLE_VALUE || featureLength_ <= payload.size()) {
         return false;
@@ -354,10 +466,10 @@ void ChatMixDevice::QueryState() {
 }
 
 std::optional<DisplayCollection> ChatMixDevice::Display() const {
-    if (!model_ || !FeaturesFor(model_->family).oled || commandPath_.empty()) {
+    if (!model_ || !display_) {
         return std::nullopt;
     }
-    return DisplayCollection{commandPath_, featureLength_, outputLength_, reportId_};
+    return display_;
 }
 
 std::vector<HeadsetUpdate> ChatMixDevice::TakeHeadsetUpdates() {
@@ -420,8 +532,17 @@ bool ChatMixDevice::Send(std::span<const uint8_t> payload, bool quiet) {
     // Status polls repeat several times a second; only their first failure and recovery are logged.
     const bool poll = quiet || (model_ && PollsStatus(*model_) && payload[0] == PollRequest(*model_));
     DWORD written = 0;
-    if (!WriteFile(command_, report.data(), static_cast<DWORD>(report.size()), &written, nullptr)) {
-        const DWORD error = GetLastError();
+    bool sent = false;
+    DWORD error = ERROR_SUCCESS;
+    if (model_ && model_->protocol == DeviceProtocol::ProWirelessLegacy) {
+        ProWirelessHidLock hidLock;
+        sent = WriteFile(command_, report.data(), static_cast<DWORD>(report.size()), &written, nullptr) != FALSE;
+        error = sent ? ERROR_SUCCESS : GetLastError();
+    } else {
+        sent = WriteFile(command_, report.data(), static_cast<DWORD>(report.size()), &written, nullptr) != FALSE;
+        error = sent ? ERROR_SUCCESS : GetLastError();
+    }
+    if (!sent) {
         if (!poll || !pollFailing_.exchange(true)) {
             Log("tx %s failed, error %lu", HexBytes(report.data(), payload.size() + 1).c_str(), error);
         }

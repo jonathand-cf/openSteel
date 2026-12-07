@@ -903,13 +903,23 @@ void Panel::DrawProfiles() {
                             if (!sound.gameEq.empty()) {
                                 summary += (summary.empty() ? L"" : L" · ") + sound.gameEq;
                             }
-                            if (sound.headsetEq >= 0 && features_ &&
-                                sound.headsetEq <= features_->equalizer.CustomIndex()) {
-                                const int custom = features_->equalizer.CustomIndex();
-                                summary += (summary.empty() ? L"" : L" · ") +
-                                           std::wstring(sound.headsetEq == custom
-                                                            ? T(Text::EqCustom)
-                                                            : features_->equalizer.presets[sound.headsetEq].name);
+                            if (sound.headsetEq >= 0 && features_) {
+                                if (features_->equalizer.bandsCommand && features_->equalizer.presetCommand &&
+                                    sound.headsetEq <= features_->equalizer.CustomIndex()) {
+                                    const int custom = features_->equalizer.CustomIndex();
+                                    summary += (summary.empty() ? L"" : L" · ") +
+                                               std::wstring(sound.headsetEq == custom
+                                                                ? T(Text::EqCustom)
+                                                                : features_->equalizer.presets[sound.headsetEq].name);
+                                } else if (const SettingSpec* presetSetting = features_->FindEqPresetSetting()) {
+                                    for (const SettingOption& option : presetSetting->options) {
+                                        if (option.value == sound.headsetEq) {
+                                            const wchar_t* label = option.literal ? option.literal : T(option.text);
+                                            summary += (summary.empty() ? L"" : L" · ") + std::wstring(label);
+                                            break;
+                                        }
+                                    }
+                                }
                             }
                             const float textLeft = kInset + 32.0f + design::kSpace3;
                             const float textRight = design::kTrailingIconCenter - design::kSpace4;
@@ -1105,6 +1115,29 @@ void Panel::DrawProfileEdit() {
                                                     : std::wstring(eq->presets[i - 1].name);
             },
             [editSound](int choice) { editSound([&](ProfileSound& item) { item.headsetEq = choice - 1; }); }));
+    } else if (const SettingSpec* presetSetting = headset ? headset->FindEqPresetSetting() : nullptr) {
+        int chosen = 0;
+        for (size_t i = 0; i < presetSetting->options.size(); ++i) {
+            if (presetSetting->options[i].value == sound.headsetEq) {
+                chosen = static_cast<int>(i) + 1;
+                break;
+            }
+        }
+        rows.push_back(DropdownItem(
+            kIdProfileHeadsetEq, T(Text::ProfileHeadsetEq), chosen,
+            static_cast<int>(presetSetting->options.size()) + 1,
+            [presetSetting](int i) {
+                if (i == 0) {
+                    return std::wstring(T(Text::Unchanged));
+                }
+                const SettingOption& option = presetSetting->options[i - 1];
+                return option.literal ? std::wstring(option.literal) : std::wstring(T(option.text));
+            },
+            [editSound, presetSetting](int choice) {
+                editSound([&](ProfileSound& item) {
+                    item.headsetEq = choice == 0 ? -1 : static_cast<int>(presetSetting->options[choice - 1].value);
+                });
+            }));
     }
     if (own) {
         rows.push_back({kRowHeight,

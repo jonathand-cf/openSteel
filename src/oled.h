@@ -10,9 +10,12 @@
 
 #include "chatmix_device.h"
 
-// GameDAC / base station OLED. Drawing protocol as documented by ggoled (github.com/JerwuQu/ggoled):
-// feature report [id] 93 [x] [y] [width <= 64] [height, multiple of 8] followed by column-major pixels;
-// output report [id] 95 hands the display back to the device's own interface.
+// GameDAC / base station OLED.
+// Nova Pro protocol (github.com/JerwuQu/ggoled):
+//   feature report [id] 93 [x] [y] [width <= 64] [height, multiple of 8] followed by column-major pixels;
+//   output report [id] 95 hands the display back to the device's own interface.
+// Arctis Pro Wireless (0x1290) protocol:
+//   SET_REPORT [id] D2 AA followed by vertical-byte horizontal bands (8 vertical pixels per column byte).
 
 constexpr int kOledWidth = 128;
 constexpr int kOledHeight = 64;
@@ -92,13 +95,25 @@ private:
     bool Draw(const OledBitmap& frame, const OledBitmap* shown, bool& interrupted);
     bool SendRegion(const OledBitmap& frame, int x, int y, int width, int height);
     bool ReturnToDevice();
+    // Isolated Arctis Pro Wireless (0x1290) 0xD2 OLED path.
+    bool DrawProWireless(const OledBitmap& frame, const OledBitmap* shown, bool& interrupted);
+    bool SendProWirelessFrame(const OledBitmap& frame);
+    bool SendProWirelessReport(std::vector<uint8_t>& report, DWORD& error);
+    bool ReturnProWirelessToDevice();
     // Draws the icon of badge_ into the frame; returns the milliseconds until it changes.
     static DWORD DrawBadge(OledBitmap& frame, uint8_t badge, ULONGLONG now);
 
     HANDLE handle_ = INVALID_HANDLE_VALUE;
+    OledProtocol protocol_ = OledProtocol::NovaPro;
     USHORT featureLength_ = 0;
     USHORT outputLength_ = 0;
     uint8_t reportId_ = 0;
+    int interfaceNumber_ = -1;
+    USHORT usagePage_ = 0;
+    USHORT usage_ = 0;
+    USHORT proWirelessReportLength_ = 0;
+    uint8_t proWirelessTransport_ = 0;
+    bool proWirelessTransportAuto_ = false;
     HANDLE thread_ = nullptr;
     HANDLE wake_ = nullptr;      // Auto-reset: a request changed.
     HANDLE released_ = nullptr;  // Manual-reset: the device shows its own interface.

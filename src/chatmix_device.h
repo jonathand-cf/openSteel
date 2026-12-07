@@ -23,12 +23,31 @@ enum class DialMode {
     ChatMix,
 };
 
+// Wire protocol used to draw on a headset's OLED display.
+enum class OledProtocol : uint8_t {
+    NovaPro,        // Feature report [id] 93 [x] [y] [w] [h] + column-major pixels; output [id] 95 to return.
+    ProWirelessD2,  // Arctis Pro Wireless (0x1290): SET_REPORT [id] D2 AA + vertical-byte horizontal bands.
+};
+
 // HID collection that also accepts display drawing reports (GameDAC / base station OLED).
 struct DisplayCollection {
     std::wstring path;
     USHORT featureLength = 0;
     USHORT outputLength = 0;
     uint8_t reportId = 0;
+    int interfaceNumber = -1;
+    USHORT usagePage = 0;
+    USHORT usage = 0;
+    OledProtocol protocol = OledProtocol::NovaPro;
+};
+
+// Serializes interface 0 HID traffic on Arctis Pro Wireless (0x1290) so battery/setting writes
+// and 1025-byte 0xD2 OLED feature reports never collide mid-transfer.
+struct ProWirelessHidLock {
+    ProWirelessHidLock();
+    ~ProWirelessHidLock();
+    ProWirelessHidLock(const ProWirelessHidLock&) = delete;
+    ProWirelessHidLock& operator=(const ProWirelessHidLock&) = delete;
 };
 
 // The wParam of what a charging case posts, so its messages are told from the headset's.
@@ -68,6 +87,8 @@ public:
     bool SendCommand(std::span<const uint8_t> payload);
     // Sends a feature report on the command collection, padded with zeros to its full length (Nova Elite equalizer).
     bool SendFeature(std::span<const uint8_t> payload);
+    // Arctis Pro Wireless (0x1290): selects a hardware EQ preset (0x2E 0xAA [presetId]) and saves it (0x09 0xAA).
+    bool SetProWirelessEqPreset(uint8_t presetId);
     // Settings and battery reported by the headset since the last call (WM_APP_HEADSET).
     std::vector<HeadsetUpdate> TakeHeadsetUpdates();
     // Asks for the current settings where the headset can report them; answered as headset updates.
@@ -109,6 +130,7 @@ private:
     std::wstring commandPath_;
     USHORT featureLength_ = 0;
     uint8_t reportId_ = 0;
+    std::optional<DisplayCollection> display_;
     std::vector<Channel> channels_;
     HANDLE stopEvent_ = nullptr;
     HANDLE reader_ = nullptr;

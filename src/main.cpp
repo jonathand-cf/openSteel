@@ -3277,16 +3277,42 @@ void ApplyProfileHeadsetEq(const GameProfile* profile) {
     const uint16_t productId = g_app.device.Model()->productId;
     const int wanted = profile ? ProfileHeadsetEq(*profile) : -1;
     const auto saved = before.find(productId);
-    if (wanted >= 0) {
-        if (g_app.headset.eqPreset != wanted) {
-            if (saved == before.end()) {
-                before[productId] = g_app.headset.eqPreset;
+    if (g_app.features->equalizer.bandsCommand && g_app.features->equalizer.presetCommand) {
+        if (wanted >= 0) {
+            if (g_app.headset.eqPreset != wanted) {
+                if (saved == before.end()) {
+                    before[productId] = g_app.headset.eqPreset;
+                }
+                g_app.host.OnEqualizerPreset(wanted);
             }
-            g_app.host.OnEqualizerPreset(wanted);
+        } else if (saved != before.end()) {
+            if (saved->second >= 0) {
+                Log("headset equalizer preset %d back", saved->second);
+                g_app.host.OnEqualizerPreset(saved->second);
+            }
+            before.erase(saved);
+        }
+        return;
+    }
+    const SettingSpec* presetSetting = g_app.features->FindEqPresetSetting();
+    if (!presetSetting) {
+        return;
+    }
+    const int current = g_app.headset.values[presetSetting->command];
+    const bool validWanted = wanted >= 0 && std::any_of(presetSetting->options.begin(), presetSetting->options.end(),
+                                                        [wanted](const SettingOption& opt) { return opt.value == wanted; });
+    if (validWanted) {
+        if (current != wanted) {
+            if (saved == before.end()) {
+                before[productId] = current;
+            }
+            g_app.host.OnHeadsetSetting(presetSetting->command, wanted);
         }
     } else if (saved != before.end()) {
-        Log("headset equalizer preset %d back", saved->second);
-        g_app.host.OnEqualizerPreset(saved->second);
+        if (saved->second >= 0) {
+            Log("headset equalizer preset %d back", saved->second);
+            g_app.host.OnHeadsetSetting(presetSetting->command, saved->second);
+        }
         before.erase(saved);
     }
 }
@@ -3671,10 +3697,15 @@ void Host::OnHeadsetSetting(uint8_t command, int value) {
     if (!spec || !g_app.device.IsOpen()) {
         return;
     }
-    const bool isLightZone = spec->wire == SettingWire::IlluminationZone;
-    SendHeadsetCommand(SettingCommand(*g_app.features, g_app.headset, command, value), isLightZone);
-    if (isLightZone) {
-        CommitLightZone(static_cast<uint8_t>(command - spec->prefix));
+    if (g_app.device.Model()->protocol == DeviceProtocol::ProWirelessLegacy && command == kProWirelessEqPresetCommand) {
+        NoteActivity();
+        g_app.device.SetProWirelessEqPreset(static_cast<uint8_t>(value));
+    } else {
+        const bool isLightZone = spec->wire == SettingWire::IlluminationZone;
+        SendHeadsetCommand(SettingCommand(*g_app.features, g_app.headset, command, value), isLightZone);
+        if (isLightZone) {
+            CommitLightZone(static_cast<uint8_t>(command - spec->prefix));
+        }
     }
     g_app.headset.values[command] = static_cast<int16_t>(value);
     PushHeadset();
