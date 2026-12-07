@@ -30,7 +30,7 @@ constexpr UINT WM_APP_PLUGIN_STATUS = WM_APP + 21;    // A plugin's model finish
 constexpr UINT WM_APP_HEADSET_VOLUME = WM_APP + 22;   // The volume knob of a GameDAC or base station turned.
 constexpr UINT WM_APP_ADDON_QUERY = WM_APP + 23;      // An add-on answered the panel; lParam owns an AddOnQueryResult*.
 
-inline constexpr wchar_t kAppName[] = L"OpenChatMix";
+inline constexpr wchar_t kAppName[] = L"openSteel";
 inline constexpr wchar_t kMainWindowClass[] = L"OpenChatMix.Main";
 // Window class of the NovaChatMix prototype, closed on start so both never drive the headset.
 inline constexpr wchar_t kLegacyWindowClass[] = L"NovaChatMix.Main";

@@ -22,12 +22,12 @@ BEGIN
         BLOCK "040904b0"
         BEGIN
             VALUE "CompanyName", "Swiftlyx"
-            VALUE "FileDescription", "OpenChatMix"
+            VALUE "FileDescription", "openSteel"
             VALUE "FileVersion", APP_VERSION_STRING
-            VALUE "InternalName", "OpenChatMix"
+            VALUE "InternalName", "openSteel"
             VALUE "LegalCopyright", "Copyright (c) 2026 Swiftlyx. MIT License."
-            VALUE "OriginalFilename", "OpenChatMix.exe"
-            VALUE "ProductName", "OpenChatMix"
+            VALUE "OriginalFilename", "openSteel.exe"
+            VALUE "ProductName", "openSteel"
             VALUE "ProductVersion", APP_VERSION_STRING
         END
     END

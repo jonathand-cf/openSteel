@@ -42,7 +42,7 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Language",                                                           // LanguageLabel
     L"Start with Windows",                                                 // StartWithWindows
     L"For hotkeys",                                                        // ShowPopup
-    L"Quit OpenChatMix",                                                   // Quit
+    L"Quit openSteel",                                                   // Quit
     L"Works with any headset or speakers: the balance applies to the default output and is controlled with hotkeys "
     L"or the mouse wheel. The ChatMix dial and native settings work on Arctis Nova Pro Wired and Wireless, Nova 7, "
     L"7X, 7 Gen 2, Nova Elite, Arctis 7+, Nova 5X and Arctis 7.",  // SupportFooter
@@ -87,7 +87,7 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Headset is off",  // HeadsetOff
     L"Warn when SteelSeries GG is running",  // WarnGg
     L"SteelSeries GG is running",  // GgBalloonTitle
-    L"GG takes over your headset while it runs. Quit GG to use OpenChatMix.",  // GgBalloonText
+    L"GG takes over your headset while it runs. Quit GG to use openSteel.",  // GgBalloonText
     L"Audio routing",  // Routing
     L"Virtual device mode",  // RoutingMode
     L"Mix Game and Chat from two virtual audio devices instead of changing app volumes.",  // RoutingModeHint
@@ -126,7 +126,7 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Plays on the GameDAC screen while no sound is playing, so the OLED does not burn in. Sound or the GameDAC knob bring the usual screen back.",  // IdleHint
     L"On screen now",  // IdleShowing
     L"Switch devices with the mode",  // RoutingManage
-    L"Turns the Game and Chat devices on and makes them the Windows defaults while the mode runs, and off again when it stops or OpenChatMix exits.",  // RoutingManageHint
+    L"Turns the Game and Chat devices on and makes them the Windows defaults while the mode runs, and off again when it stops or openSteel exits.",  // RoutingManageHint
     L"Choose any two virtual audio cables below; common ones are picked automatically.",  // RoutingNoCables
     L"Windows did not switch the devices",  // RoutingManageFailed
     L"Mixer",  // Mixer
@@ -136,7 +136,7 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Apps here follow the Chat side of the balance.",  // GroupChatHint
     L"Apps here ignore ChatMix; the Media slider on the mixer sets their volume.",  // GroupMediaHint
     L"Plays on",  // PlaysOn
-    L"The equalizer works in virtual device mode, where Game and Chat pass through OpenChatMix, and on the processed microphone.",  // EqNeedsRouting
+    L"The equalizer works in virtual device mode, where Game and Chat pass through openSteel, and on the processed microphone.",  // EqNeedsRouting
     L"Audio settings",  // OpenAudioSettings
     L"Presets",  // Presets
     L"Band",  // Band
@@ -150,7 +150,7 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Gain",  // Level
     L"Preamp",  // Preamp
     L"Type",  // FilterType
-    L"OpenChatMix",  // PresetsBuiltin
+    L"openSteel",  // PresetsBuiltin
     L"From SteelSeries GG",  // PresetsSonar
     L"Appearance",  // Appearance
     L"Theme, color, background",  // AppearanceSummary
@@ -268,7 +268,7 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Makes quiet speech louder and loud speech quieter.",  // CompressorHint
     L"Equalizer",  // MicEqualizer
     L"Plugins",  // Plugins
-    L"VST 2 and VST 3 effects run after the built-in steps, top to bottom; click a plugin to open its window. For AI noise suppression, add DeepFilterNet-OpenChatMix.dll from the OpenChatMix releases on GitHub, or, with an NVIDIA RTX card, NVAudioEffects.dll from NVIDIA's Audio Effects redistributable.",  // PluginsHint
+    L"VST 2 and VST 3 effects run after the built-in steps, top to bottom; click a plugin to open its window. For AI noise suppression, add DeepFilterNet-OpenChatMix.dll from the openSteel releases on GitHub, or, with an NVIDIA RTX card, NVAudioEffects.dll from NVIDIA's Audio Effects redistributable.",  // PluginsHint
     L"Add plugin",  // AddPlugin
     L"Choose a plugin",  // PluginTitle
     L"Plugins",  // PluginFilter
@@ -298,7 +298,7 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Switching after a disconnect and the Next output device hotkey skip these devices. You can still use one by clicking it.",  // NeverSwitchToHint
     L"Every connected device is in Never switch to.",  // AllOutputsExcluded
     L"At the even balance the icon shows the headset's charge, with a bolt while it charges. Headsets that report no battery keep the bars.",  // TrayBatteryHint
-    L"Welcome to OpenChatMix",  // TourWelcomeTitle
+    L"Welcome to openSteel",  // TourWelcomeTitle
     L"Balance game and chat with one control, on any headset or speakers.",  // TourWelcomeText
     L"Ctrl + Alt + ← / → move the balance, Ctrl + Alt + ↓ evens it out. Change them in Settings → Hotkeys.",  // TourHotkeys
     L"On a SteelSeries headset with a ChatMix dial, the dial works too.",  // TourDial
@@ -309,7 +309,7 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Discord and the Xbox party chat start in Chat.",  // TourGroupsChat
     L"Open a group on the Mixer page to add an app; the trash icon takes it out again.",  // TourGroupsAdd
     L"Extras when you need them",  // TourExtrasTitle
-    L"OpenChatMix stays light: extras are off until you turn them on, and only then use memory.",  // TourExtrasText
+    L"openSteel stays light: extras are off until you turn them on, and only then use memory.",  // TourExtrasText
     L"The Media group and the equalizer are off. Turn them on in Settings → Audio.",  // TourExtrasEq
     L"Virtual device mode gives Game and Chat devices of their own, for streams and recordings.",  // TourExtrasRouting
     L"The microphone chain adds noise suppression, an equalizer and VST plugins.",  // TourExtrasMic
@@ -317,13 +317,13 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"A few places worth a look.",  // TourYoursText
     L"Settings → Appearance: theme, colors and what the tray icon shows at the even balance, such as the battery.",  // TourYoursLook
     L"A SteelSeries headset gets a Headset tab with its own settings, from the equalizer to the microphone.",  // TourYoursHeadset
-    L"OpenChatMix starts with Windows. Change that, or open this tour again, in Settings → General.",  // TourYoursStart
+    L"openSteel starts with Windows. Change that, or open this tour again, in Settings → General.",  // TourYoursStart
     L"Skip",  // TourSkip
     L"Back",  // TourBack
     L"Next",  // TourNext
     L"Get started",  // TourDone
     L"Show the tour",  // TourShow
-    L"A short look at what OpenChatMix can do",  // TourShowHint
+    L"A short look at what openSteel can do",  // TourShowHint
     L"Back",  // TipBack
     L"Keep the panel open",  // TipPin
     L"Let the panel hide again",  // TipUnpin
@@ -380,7 +380,7 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Bottom right",  // CornerBottomRight
     L"3rd party add-ons",  // AddOns
     L"GameSense programs on the GameDAC screen without GG",  // AddOnsSummary
-    L"Programs made for SteelSeries GameSense can show messages and more on the GameDAC screen through OpenChatMix while SteelSeries GG is closed. OpenChatMix includes no such programs: you add one you already have by choosing its file, and OpenChatMix starts it and shows what it sends.",  // AddOnsHint
+    L"Programs made for SteelSeries GameSense can show messages and more on the GameDAC screen through openSteel while SteelSeries GG is closed. openSteel includes no such programs: you add one you already have by choosing its file, and openSteel starts it and shows what it sends.",  // AddOnsHint
     L"SteelSeries GG is running, so it shows these programs itself. The add-ons start once GG is closed through its tray icon.",  // AddOnsGgHint
     L"Add-ons need a headset with a screen, such as the Arctis Nova Pro.",  // AddOnsNoDisplayHint
     L"File not found",  // AddOnMissing
@@ -388,7 +388,7 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Waits until GG is closed",  // AddOnsWaitGg
     L"Needs a headset with a screen",  // AddOnsNoDisplay
     L"Not running",  // AddOnNotRunning
-    L"Start with OpenChatMix",  // AddOnEnabled
+    L"Start with openSteel",  // AddOnEnabled
     L"Runs while SteelSeries GG is closed and stops when GG starts.",  // AddOnEnabledHint
     L"Shows the screens the program describes for SteelSeries displays.",  // AddOnGenericHint
     L"Remove add-on",  // AddOnRemove
@@ -461,13 +461,13 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Backup",  // SettingsBackup
     L"Export",  // SettingsExport
     L"Import",  // SettingsImport
-    L"Settings, presets and plugins in one ZIP file. Import restarts OpenChatMix and keeps the current ones in Backups.",  // SettingsTransferHint
+    L"Settings, presets and plugins in one ZIP file. Import restarts openSteel and keeps the current ones in Backups.",  // SettingsTransferHint
     L"Export settings",  // SettingsExportTitle
     L"Import settings",  // SettingsImportTitle
-    L"OpenChatMix settings",  // SettingsFilter
+    L"openSteel settings",  // SettingsFilter
     L"Saved:",  // SettingsExported
     L"The file could not be saved.",  // SettingsExportFailed
-    L"This file holds no OpenChatMix settings.",  // SettingsImportFailed
+    L"This file holds no openSteel settings.",  // SettingsImportFailed
     L"Next microphone",  // NextMicrophone
     L"No other microphone",  // NoOtherMicrophone
     L"Microphone processing is off",  // MicProcessingOff
@@ -480,7 +480,7 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Windows default",  // WindowsDefaultOutput
     L"Each group can play on a device of its own without virtual cables, for example Game and Chat on the headset and Media on the speakers. Windows sends the group's apps there, and ChatMix still balances Game and Chat.",  // GroupOutputsHint
     L"VST 2 and VST 3 effects run on this channel before its volume, top to bottom; click a plugin to open its window.",  // ChannelPluginsHint
-    L"To remove noise from the voices of others, add DeepFilterNet-OpenChatMix.dll from the OpenChatMix releases on GitHub.",  // ChatPluginsHint
+    L"To remove noise from the voices of others, add DeepFilterNet-OpenChatMix.dll from the openSteel releases on GitHub.",  // ChatPluginsHint
     L"Latency of the plugins",  // PluginsLatency
     L"Lower values leave a little of the room in, which sounds more natural; Unlimited removes all the noise it can. On a channel DeepFilterNet filters the mix of both sides and adds about 30 ms.",  // DeepFilterChannelHint
     L"Sidetone, boom mic",  // SidetoneBoomMic
@@ -546,8 +546,8 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Aux muted",  // AuxMuted
     L"Aux unmuted",  // AuxUnmuted
     L"Keep settings next to the app",  // PortableMode
-    L"Portable mode: settings, presets and plugin states live in the folder of OpenChatMix.exe instead of %APPDATA%, so they travel with it. Switching moves them and restarts OpenChatMix.",  // PortableModeHint
-    L"The settings could not be moved. The app's folder may be read-only, such as Program Files; move OpenChatMix.exe to a folder you can write to.",  // PortableFailed
+    L"Portable mode: settings, presets and plugin states live in the folder of openSteel.exe instead of %APPDATA%, so they travel with it. Switching moves them and restarts openSteel.",  // PortableModeHint
+    L"The settings could not be moved. The app's folder may be read-only, such as Program Files; move openSteel.exe to a folder you can write to.",  // PortableFailed
     L"Headset's own device",  // RoutingOwnDevice
     L"This headset has Game and Chat devices of its own, so a virtual device is optional here. Without one, the channel plays straight on the headset, with no equalizer or plugins.",  // RoutingOwnDeviceHint
     L"The equalizer works on channels that have a virtual device, and on the processed microphone.",  // EqNeedsDevice
@@ -583,7 +583,7 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Mute light",  // MuteLightStyle
     L"Steady",  // OptSteady
     L"Breathing",  // OptBreathing
-    L"Experimental, from SteelSeries' own description and not yet tried on a headset: start at a low volume. It plays only while OpenChatMix runs, which sets it again whenever the headset connects or turns on.",  // EqChipHint
+    L"Experimental, from SteelSeries' own description and not yet tried on a headset: start at a low volume. It plays only while openSteel runs, which sets it again whenever the headset connects or turns on.",  // EqChipHint
     L"In-ear detection",  // InEarDetection
     L"Surround sound",  // SurroundSound
     L"case",  // CaseBattery
@@ -605,12 +605,12 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"The add-on did not answer.",  // AddOnNoAnswer
     L"Keep on while sound plays",  // IdleWhileSound
     L"Sound does not hold the screensaver back. The visualizer, when it is on, still shows first while something plays.",  // IdleWhileSoundHint
-    L"Plays on the GameDAC screen even while sound plays, so the OLED does not burn in. The GameDAC knob or a change in OpenChatMix brings the usual screen back until the delay passes again.",  // IdleHintWhileSound
+    L"Plays on the GameDAC screen even while sound plays, so the OLED does not burn in. The GameDAC knob or a change in openSteel brings the usual screen back until the delay passes again.",  // IdleHintWhileSound
     L"Button, single press",  // NoiseButton
     L"ANC on/off",  // NoiseButtonHeadset
     L"Transparency on/off",  // NoiseButtonTransparency
     L"Nothing",  // NoiseButtonNothing
-    L"Experimental, and only while OpenChatMix runs: when a press turns ANC on, it switches the mode right after, so ANC still turns on for a moment. A press while ANC is on still turns it off, as the headset reports that just like the base station's menu. A double press and the menu work as before.",  // NoiseButtonHint
+    L"Experimental, and only while openSteel runs: when a press turns ANC on, it switches the mode right after, so ANC still turns on for a moment. A press while ANC is on still turns it off, as the headset reports that just like the base station's menu. A double press and the menu work as before.",  // NoiseButtonHint
     L"Game louder",  // GameLouder
     L"Game quieter",  // GameQuieter
     L"Chat louder",  // ChatLouder
@@ -661,7 +661,7 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Мова",
     L"Запускати разом з Windows",
     L"Для гарячих клавіш",
-    L"Вийти з OpenChatMix",
+    L"Вийти з openSteel",
     L"Працює з будь-якими навушниками чи колонками: баланс застосовується до типового пристрою виводу й керується гарячими клавішами або колесом миші. Коліщатко ChatMix і налаштування гарнітури доступні для Arctis Nova Pro Wired і Wireless, Nova 7, 7X, 7 Gen 2, Nova Elite, Arctis 7+, Nova 5X і Arctis 7.",
     L"Відкрити",
     L"Налаштування",
@@ -704,7 +704,7 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Гарнітура вимкнена",
     L"Попереджати про SteelSeries GG",
     L"Запущено SteelSeries GG",
-    L"Поки GG працює, він керує гарнітурою. Закрийте GG, щоб користуватися OpenChatMix.",
+    L"Поки GG працює, він керує гарнітурою. Закрийте GG, щоб користуватися openSteel.",
     L"Маршрутизація звуку",
     L"Режим віртуальних пристроїв",
     L"Змішувати гру й чат із двох віртуальних аудіопристроїв замість зміни гучності програм.",
@@ -743,7 +743,7 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Відтворюється на дисплеї GameDAC, поки немає звуку, щоб OLED не вигорав. Звук або коліщатко GameDAC повертають звичайний екран.",
     L"Зараз на екрані",
     L"Вмикати пристрої разом з режимом",
-    L"Вмикає пристрої для гри й чату та робить їх типовими у Windows, поки режим працює, і вимикає, коли режим зупинено або OpenChatMix закрито.",
+    L"Вмикає пристрої для гри й чату та робить їх типовими у Windows, поки режим працює, і вимикає, коли режим зупинено або openSteel закрито.",
     L"Оберіть нижче будь-які два віртуальні аудіокабелі; поширені обираються автоматично.",
     L"Windows не перемкнув пристрої",
     L"Мікшер",
@@ -753,7 +753,7 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Гучністю цих програм керує сторона чату.",
     L"Ці програми не залежать від ChatMix; їхню гучність задає повзунок «Медіа» в мікшері.",
     L"Відтворення на",
-    L"Еквалайзер працює в режимі віртуальних пристроїв, де гра й чат проходять через OpenChatMix, а також на обробленому мікрофоні.",
+    L"Еквалайзер працює в режимі віртуальних пристроїв, де гра й чат проходять через openSteel, а також на обробленому мікрофоні.",
     L"Налаштування звуку",
     L"Пресети",
     L"Смуга",
@@ -767,7 +767,7 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Рівень",
     L"Передпідсилення",
     L"Тип",
-    L"OpenChatMix",
+    L"openSteel",
     L"Із SteelSeries GG",
     L"Вигляд",
     L"Тема, колір, фон",
@@ -885,7 +885,7 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Робить тиху мову гучнішою, а гучну — тихішою.",
     L"Еквалайзер",
     L"Плагіни",
-    L"Ефекти VST 2 і VST 3 працюють після вбудованих кроків, згори донизу; натисніть на плагін, щоб відкрити його вікно. Для шумодаву на основі ШІ додайте DeepFilterNet-OpenChatMix.dll з релізів OpenChatMix на GitHub або, з відеокартою NVIDIA RTX, NVAudioEffects.dll з пакета NVIDIA Audio Effects.",
+    L"Ефекти VST 2 і VST 3 працюють після вбудованих кроків, згори донизу; натисніть на плагін, щоб відкрити його вікно. Для шумодаву на основі ШІ додайте DeepFilterNet-OpenChatMix.dll з релізів openSteel на GitHub або, з відеокартою NVIDIA RTX, NVAudioEffects.dll з пакета NVIDIA Audio Effects.",
     L"Додати плагін",
     L"Оберіть плагін",
     L"Плагіни",
@@ -915,7 +915,7 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Перемикання після відключення й гаряча клавіша «Наступний пристрій виводу» оминають ці пристрої. Перемкнутися на такий пристрій можна, натиснувши на нього.",
     L"Усі підключені пристрої в списку «Не перемикатися на».",
     L"При рівному балансі значок показує заряд гарнітури, а під час заряджання — ще й блискавку. Для гарнітур, що не передають рівень заряду, лишаються смужки.",
-    L"Вітаємо в OpenChatMix",
+    L"Вітаємо в openSteel",
     L"Баланс гри й чату одним рухом — на будь-яких навушниках чи колонках.",
     L"Ctrl + Alt + ← / → змінюють баланс, Ctrl + Alt + ↓ вирівнює його. Змінити їх можна в Налаштування → Гарячі клавіші.",
     L"На гарнітурах SteelSeries баланс регулює й коліщатко ChatMix.",
@@ -926,7 +926,7 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Discord і чат вечірок Xbox одразу потрапляють у «Чат».",
     L"Відкрийте групу на вкладці «Мікшер», щоб додати програму; значок кошика прибирає її з групи.",
     L"Більше — коли потрібно",
-    L"OpenChatMix лишається легким: додаткові функції вимкнені, доки ви їх не ввімкнете, і лише тоді займають пам'ять.",
+    L"openSteel лишається легким: додаткові функції вимкнені, доки ви їх не ввімкнете, і лише тоді займають пам'ять.",
     L"Група «Медіа» й еквалайзер вимкнені. Увімкніть їх у Налаштування → Звук.",
     L"Режим віртуальних пристроїв дає грі й чату окремі пристрої — для стрімів і записів.",
     L"Обробка мікрофона додає шумодав, еквалайзер і VST-плагіни.",
@@ -934,13 +934,13 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Кілька місць, які варто переглянути.",
     L"Налаштування → Вигляд: тема, кольори й те, що значок у треї показує при рівному балансі, наприклад заряд батареї.",
     L"Для гарнітур SteelSeries з'являється окрема вкладка з їхніми налаштуваннями — від еквалайзера до мікрофона.",
-    L"OpenChatMix запускається разом з Windows. Змінити це чи відкрити знайомство знову можна в Налаштування → Загальне.",
+    L"openSteel запускається разом з Windows. Змінити це чи відкрити знайомство знову можна в Налаштування → Загальне.",
     L"Пропустити",
     L"Назад",
     L"Далі",
     L"Почати",
     L"Показати знайомство",
-    L"Коротко про те, що вміє OpenChatMix",
+    L"Коротко про те, що вміє openSteel",
     L"Назад",
     L"Не ховати панель",
     L"Знову ховати панель",
@@ -997,7 +997,7 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Унизу праворуч",
     L"Сторонні доповнення",
     L"Програми GameSense на екрані GameDAC без GG",
-    L"Програми, зроблені для SteelSeries GameSense, можуть показувати повідомлення та інше на екрані GameDAC через OpenChatMix, поки SteelSeries GG закритий. OpenChatMix не містить таких програм: ви додаєте наявну, вибравши її файл, а OpenChatMix запускає її й показує те, що вона надсилає.",
+    L"Програми, зроблені для SteelSeries GameSense, можуть показувати повідомлення та інше на екрані GameDAC через openSteel, поки SteelSeries GG закритий. openSteel не містить таких програм: ви додаєте наявну, вибравши її файл, а openSteel запускає її й показує те, що вона надсилає.",
     L"SteelSeries GG працює, тож показує ці програми сам. Доповнення запустяться, щойно GG закриють через його значок у треї.",
     L"Доповненням потрібна гарнітура з екраном, як-от Arctis Nova Pro.",
     L"Файл не знайдено",
@@ -1005,7 +1005,7 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Очікує закриття GG",
     L"Потрібна гарнітура з екраном",
     L"Не працює",
-    L"Запускати з OpenChatMix",
+    L"Запускати з openSteel",
     L"Працює, поки SteelSeries GG закритий, і зупиняється, коли GG запускається.",
     L"Показує екрани, які програма описує для дисплеїв SteelSeries.",
     L"Прибрати доповнення",
@@ -1078,13 +1078,13 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Резервна копія",
     L"Експорт",
     L"Імпорт",
-    L"Налаштування, пресети й плагіни в одному ZIP-файлі. Імпорт перезапускає OpenChatMix, а поточні налаштування зберігає в Backups.",
+    L"Налаштування, пресети й плагіни в одному ZIP-файлі. Імпорт перезапускає openSteel, а поточні налаштування зберігає в Backups.",
     L"Експорт налаштувань",
     L"Імпорт налаштувань",
-    L"Налаштування OpenChatMix",
+    L"Налаштування openSteel",
     L"Збережено:",
     L"Не вдалося зберегти файл.",
-    L"У цьому файлі немає налаштувань OpenChatMix.",
+    L"У цьому файлі немає налаштувань openSteel.",
     L"Наступний мікрофон",
     L"Немає іншого мікрофона",
     L"Обробку мікрофона вимкнено",
@@ -1097,7 +1097,7 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Типовий у Windows",
     L"Кожна група може відтворюватися на окремому пристрої без віртуальних кабелів, наприклад гра й чат у гарнітурі, а медіа на колонках. Windows спрямовує туди програми групи, а ChatMix і далі врівноважує гру й чат.",
     L"Ефекти VST 2 і VST 3 працюють на цьому каналі до його гучності, згори донизу; натисніть на плагін, щоб відкрити його вікно.",
-    L"Щоб прибрати шум із голосів співрозмовників, додайте DeepFilterNet-OpenChatMix.dll з релізів OpenChatMix на GitHub.",
+    L"Щоб прибрати шум із голосів співрозмовників, додайте DeepFilterNet-OpenChatMix.dll з релізів openSteel на GitHub.",
     L"Затримка плагінів",
     L"Менші значення лишають трохи звуку кімнати, і голос звучить природніше; «Без обмеження» прибирає весь шум, який може. На каналі DeepFilterNet обробляє суміш обох боків і додає близько 30 мс.",
     L"Самопрослуховування, знімний мікрофон",
@@ -1163,8 +1163,8 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Звук Aux вимкнено",
     L"Звук Aux увімкнено",
     L"Зберігати налаштування біля програми",
-    L"Портативний режим: налаштування, пресети й стани плагінів лежать у теці OpenChatMix.exe, а не в %APPDATA%, тож переносяться разом із програмою. Перемикання переносить їх і перезапускає OpenChatMix.",
-    L"Не вдалося перенести налаштування. Тека програми може бути лише для читання, як-от Program Files; перенесіть OpenChatMix.exe у теку, куди можна записувати.",
+    L"Портативний режим: налаштування, пресети й стани плагінів лежать у теці openSteel.exe, а не в %APPDATA%, тож переносяться разом із програмою. Перемикання переносить їх і перезапускає openSteel.",
+    L"Не вдалося перенести налаштування. Тека програми може бути лише для читання, як-от Program Files; перенесіть openSteel.exe у теку, куди можна записувати.",
     L"Власний пристрій гарнітури",
     L"Ця гарнітура має власні пристрої для гри й чату, тож віртуальний пристрій тут необов'язковий. Без нього канал грає просто на гарнітуру, без еквалайзера й плагінів.",
     L"Еквалайзер працює на каналах із віртуальним пристроєм, а також на обробленому мікрофоні.",
@@ -1200,7 +1200,7 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Індикатор вимкнення мікрофона",
     L"Постійно",
     L"Пульсує",
-    L"Експериментально, за власним описом SteelSeries і ще без перевірки на гарнітурі: почніть із тихої гучності. Він діє лише, поки працює OpenChatMix, а програма задає його знову щоразу, коли гарнітура підключається чи вмикається.",
+    L"Експериментально, за власним описом SteelSeries і ще без перевірки на гарнітурі: почніть із тихої гучності. Він діє лише, поки працює openSteel, а програма задає його знову щоразу, коли гарнітура підключається чи вмикається.",
     L"Визначення, чи навушники у вухах",
     L"Об'ємний звук",
     L"кейс",
@@ -1222,12 +1222,12 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Доповнення не відповіло.",
     L"Запускати й під час звуку",
     L"Звук не відкладає заставку. Візуалізатор, коли він увімкнений, і далі показується першим, поки щось грає.",
-    L"Відтворюється на дисплеї GameDAC і під час звуку, щоб OLED не вигорав. Коліщатко GameDAC або зміна в OpenChatMix повертають звичайний екран, доки знову не мине затримка.",
+    L"Відтворюється на дисплеї GameDAC і під час звуку, щоб OLED не вигорав. Коліщатко GameDAC або зміна в openSteel повертають звичайний екран, доки знову не мине затримка.",
     L"Одне натискання",
     L"ANC увімк./вимк.",
     L"Прозорість увімк./вимк.",
     L"Нічого",
-    L"Експериментально і лише поки OpenChatMix працює: коли натискання кнопки гарнітури вмикає ANC, він одразу перемикає режим, тож ANC на мить таки вмикається. Натискання, коли ANC увімкнено, все одно його вимикає: гарнітура повідомляє про це так само, як меню базової станції. Подвійне натискання й меню працюють як і раніше.",
+    L"Експериментально і лише поки openSteel працює: коли натискання кнопки гарнітури вмикає ANC, він одразу перемикає режим, тож ANC на мить таки вмикається. Натискання, коли ANC увімкнено, все одно його вимикає: гарнітура повідомляє про це так само, як меню базової станції. Подвійне натискання й меню працюють як і раніше.",
     L"Гра: гучніше",
     L"Гра: тихіше",
     L"Чат: гучніше",
@@ -1278,7 +1278,7 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Dil",
     L"Windows ile başlat",
     L"Kısayol tuşları için",
-    L"OpenChatMix'ten çık",
+    L"openSteel'ten çık",
     L"Her kulaklık ve hoparlörle çalışır: denge varsayılan çıkışa uygulanır ve kısayol tuşları ya da fare tekerleğiyle kontrol edilir. ChatMix çarkı ve kulaklığın kendi ayarları Arctis Nova Pro Wired ve Wireless, Nova 7, 7X, 7 Gen 2, Nova Elite, Arctis 7+, Nova 5X ve Arctis 7'de çalışır.",
     L"Aç",
     L"Ayarlar",
@@ -1321,7 +1321,7 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Kulaklık kapalı",
     L"SteelSeries GG çalışırken uyar",
     L"SteelSeries GG çalışıyor",
-    L"GG çalışırken kulaklığınızı devralır. OpenChatMix'i kullanmak için GG'den çıkın.",
+    L"GG çalışırken kulaklığınızı devralır. openSteel'i kullanmak için GG'den çıkın.",
     L"Ses yönlendirme",
     L"Sanal cihaz modu",
     L"Uygulamaların ses düzeyini değiştirmek yerine Oyun ve Sohbet'i iki sanal ses cihazından karıştırır.",
@@ -1360,7 +1360,7 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Ses çalmazken GameDAC ekranında oynar, böylece OLED yanmaz. Ses ya da GameDAC düğmesi her zamanki ekranı geri getirir.",
     L"Şu an ekranda",
     L"Cihazları modla birlikte değiştir",
-    L"Mod çalışırken Oyun ve Sohbet cihazlarını açar ve Windows varsayılanları yapar; mod durunca veya OpenChatMix kapanınca yeniden kapatır.",
+    L"Mod çalışırken Oyun ve Sohbet cihazlarını açar ve Windows varsayılanları yapar; mod durunca veya openSteel kapanınca yeniden kapatır.",
     L"Aşağıdan herhangi iki sanal ses kablosu seçin; yaygın olanlar otomatik seçilir.",
     L"Windows cihazları değiştirmedi",
     L"Mikser",
@@ -1370,7 +1370,7 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Buradaki uygulamalar dengenin Sohbet tarafını izler.",
     L"Buradaki uygulamalar ChatMix'ten etkilenmez; ses düzeylerini mikserdeki Medya kaydırıcısı belirler.",
     L"Çaldığı yer",
-    L"Ekolayzer, Oyun ve Sohbet'in OpenChatMix'ten geçtiği sanal cihaz modunda ve işlenen mikrofonda çalışır.",
+    L"Ekolayzer, Oyun ve Sohbet'in openSteel'ten geçtiği sanal cihaz modunda ve işlenen mikrofonda çalışır.",
     L"Ses ayarları",
     L"Ön ayarlar",
     L"Bant",
@@ -1384,7 +1384,7 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Kazanç",
     L"Ön yükseltici",
     L"Tür",
-    L"OpenChatMix",
+    L"openSteel",
     L"SteelSeries GG'den",
     L"Görünüm",
     L"Tema, renk, arka plan",
@@ -1502,7 +1502,7 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Sessiz konuşmayı yükseltir, yüksek konuşmayı alçaltır.",
     L"Ekolayzer",
     L"Eklentiler",
-    L"VST 2 ve VST 3 efektleri yerleşik adımlardan sonra, yukarıdan aşağıya çalışır; penceresini açmak için bir eklentiye tıklayın. Yapay zekâ gürültü engellemesi için GitHub'daki OpenChatMix sürümlerinden DeepFilterNet-OpenChatMix.dll'i veya NVIDIA RTX kartla NVIDIA'nın Audio Effects dağıtılabilir paketindeki NVAudioEffects.dll'i ekleyin.",
+    L"VST 2 ve VST 3 efektleri yerleşik adımlardan sonra, yukarıdan aşağıya çalışır; penceresini açmak için bir eklentiye tıklayın. Yapay zekâ gürültü engellemesi için GitHub'daki openSteel sürümlerinden DeepFilterNet-OpenChatMix.dll'i veya NVIDIA RTX kartla NVIDIA'nın Audio Effects dağıtılabilir paketindeki NVAudioEffects.dll'i ekleyin.",
     L"Eklenti ekle",
     L"Bir eklenti seçin",
     L"Eklentiler",
@@ -1532,7 +1532,7 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Bağlantı kopunca geçiş ve Sonraki çıkış cihazı kısayolu bu cihazları atlar. Yine de birine tıklayarak kullanabilirsiniz.",
     L"Bağlı tüm cihazlar Asla geçme listesinde.",
     L"Eşit dengede simge kulaklığın şarjını, şarj olurken de bir şimşek gösterir. Pil bildirmeyen kulaklıklarda çubuklar kalır.",
-    L"OpenChatMix'e hoş geldiniz",
+    L"openSteel'e hoş geldiniz",
     L"Oyun ve sohbeti tek bir kontrolle, her kulaklık veya hoparlörde dengeleyin.",
     L"Ctrl + Alt + ← / → dengeyi kaydırır, Ctrl + Alt + ↓ eşitler. Bunları Ayarlar → Kısayol tuşları'ndan değiştirin.",
     L"ChatMix çarkı olan bir SteelSeries kulaklıkta çark da çalışır.",
@@ -1543,7 +1543,7 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Discord ve Xbox parti sohbeti Sohbet'te başlar.",
     L"Uygulama eklemek için Mikser sayfasında bir grubu açın; çöp kutusu simgesi onu yeniden çıkarır.",
     L"İhtiyaç duyduğunuzda ekstralar",
-    L"OpenChatMix hafif kalır: ekstralar siz açana kadar kapalıdır ve ancak o zaman bellek kullanır.",
+    L"openSteel hafif kalır: ekstralar siz açana kadar kapalıdır ve ancak o zaman bellek kullanır.",
     L"Medya grubu ve ekolayzer kapalıdır. Bunları Ayarlar → Ses'ten açın.",
     L"Sanal cihaz modu, yayınlar ve kayıtlar için Oyun ve Sohbet'e kendi cihazlarını verir.",
     L"Mikrofon zinciri gürültü engelleme, ekolayzer ve VST eklentileri ekler.",
@@ -1551,13 +1551,13 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Göz atmaya değer birkaç yer.",
     L"Ayarlar → Görünüm: tema, renkler ve tepsi simgesinin eşit dengede ne gösterdiği, örneğin pil.",
     L"SteelSeries kulaklık, ekolayzerden mikrofona kadar kendi ayarlarını içeren bir Kulaklık sekmesi alır.",
-    L"OpenChatMix Windows ile başlar. Bunu değiştirmek veya bu turu yeniden açmak için Ayarlar → Genel'e gidin.",
+    L"openSteel Windows ile başlar. Bunu değiştirmek veya bu turu yeniden açmak için Ayarlar → Genel'e gidin.",
     L"Atla",
     L"Geri",
     L"İleri",
     L"Başlayın",
     L"Turu göster",
-    L"OpenChatMix'in neler yapabildiğine kısa bir bakış",
+    L"openSteel'in neler yapabildiğine kısa bir bakış",
     L"Geri",
     L"Paneli açık tut",
     L"Panelin yeniden gizlenmesine izin ver",
@@ -1614,7 +1614,7 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Sağ alt",
     L"Üçüncü taraf eklentiler",
     L"GG olmadan GameDAC ekranında GameSense programları",
-    L"SteelSeries GameSense için yapılmış programlar, SteelSeries GG kapalıyken OpenChatMix aracılığıyla GameDAC ekranında mesajlar ve daha fazlasını gösterebilir. OpenChatMix böyle bir program içermez: zaten sahip olduğunuz birini dosyasını seçerek eklersiniz, OpenChatMix onu başlatır ve gönderdiklerini gösterir.",
+    L"SteelSeries GameSense için yapılmış programlar, SteelSeries GG kapalıyken openSteel aracılığıyla GameDAC ekranında mesajlar ve daha fazlasını gösterebilir. openSteel böyle bir program içermez: zaten sahip olduğunuz birini dosyasını seçerek eklersiniz, openSteel onu başlatır ve gönderdiklerini gösterir.",
     L"SteelSeries GG çalışıyor, bu yüzden bu programları kendisi gösterir. Eklentiler, GG tepsi simgesinden kapatıldığında başlar.",
     L"Eklentiler, Arctis Nova Pro gibi ekranı olan bir kulaklık gerektirir.",
     L"Dosya bulunamadı",
@@ -1622,7 +1622,7 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"GG kapanana kadar bekler",
     L"Ekranı olan bir kulaklık gerekir",
     L"Çalışmıyor",
-    L"OpenChatMix ile başlat",
+    L"openSteel ile başlat",
     L"SteelSeries GG kapalıyken çalışır, GG başlayınca durur.",
     L"Programın SteelSeries ekranları için tanımladığı ekranları gösterir.",
     L"Eklentiyi kaldır",
@@ -1695,13 +1695,13 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Yedekleme",
     L"Dışa aktar",
     L"İçe aktar",
-    L"Ayarlar, ön ayarlar ve eklentiler tek bir ZIP dosyasında. İçe aktarma OpenChatMix'i yeniden başlatır ve geçerli olanları Backups klasöründe saklar.",
+    L"Ayarlar, ön ayarlar ve eklentiler tek bir ZIP dosyasında. İçe aktarma openSteel'i yeniden başlatır ve geçerli olanları Backups klasöründe saklar.",
     L"Ayarları dışa aktar",
     L"Ayarları içe aktar",
-    L"OpenChatMix ayarları",
+    L"openSteel ayarları",
     L"Kaydedildi:",
     L"Dosya kaydedilemedi.",
-    L"Bu dosya OpenChatMix ayarı içermiyor.",
+    L"Bu dosya openSteel ayarı içermiyor.",
     L"Sonraki mikrofon",
     L"Başka mikrofon yok",
     L"Mikrofon işleme kapalı",
@@ -1714,7 +1714,7 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Windows varsayılanı",
     L"Her grup sanal kablo olmadan kendi cihazında çalabilir, örneğin Oyun ve Sohbet kulaklıkta, Medya hoparlörlerde. Windows grubun uygulamalarını oraya gönderir ve ChatMix yine Oyun ile Sohbet'i dengeler.",
     L"VST 2 ve VST 3 efektleri bu kanalda ses düzeyinden önce, yukarıdan aşağıya çalışır; penceresini açmak için bir eklentiye tıklayın.",
-    L"Başkalarının seslerindeki gürültüyü gidermek için GitHub'daki OpenChatMix sürümlerinden DeepFilterNet-OpenChatMix.dll'i ekleyin.",
+    L"Başkalarının seslerindeki gürültüyü gidermek için GitHub'daki openSteel sürümlerinden DeepFilterNet-OpenChatMix.dll'i ekleyin.",
     L"Eklentilerin gecikmesi",
     L"Düşük değerler odanın sesinden biraz bırakır, bu daha doğal duyulur; Sınırsız, giderebildiği tüm gürültüyü giderir. Bir kanalda DeepFilterNet iki tarafın karışımını süzer ve yaklaşık 30 ms ekler.",
     L"Yan ton, uzatma mikrofonu",
@@ -1780,8 +1780,8 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Aux susturuldu",
     L"Aux'un sesi açıldı",
     L"Ayarları uygulamanın yanında tut",
-    L"Taşınabilir mod: ayarlar, ön ayarlar ve eklenti durumları %APPDATA% yerine OpenChatMix.exe'nin klasöründe durur, böylece uygulamayla birlikte taşınır. Değiştirmek bunları taşır ve OpenChatMix'i yeniden başlatır.",
-    L"Ayarlar taşınamadı. Uygulamanın klasörü Program Files gibi salt okunur olabilir; OpenChatMix.exe'yi yazılabilir bir klasöre taşıyın.",
+    L"Taşınabilir mod: ayarlar, ön ayarlar ve eklenti durumları %APPDATA% yerine openSteel.exe'nin klasöründe durur, böylece uygulamayla birlikte taşınır. Değiştirmek bunları taşır ve openSteel'i yeniden başlatır.",
+    L"Ayarlar taşınamadı. Uygulamanın klasörü Program Files gibi salt okunur olabilir; openSteel.exe'yi yazılabilir bir klasöre taşıyın.",
     L"Kulaklığın kendi cihazı",
     L"Bu kulaklığın kendi Oyun ve Sohbet cihazları var, bu yüzden burada sanal cihaz isteğe bağlıdır. Sanal cihaz olmadan kanal doğrudan kulaklıkta çalar; ekolayzer ve eklentiler kullanılmaz.",
     L"Ekolayzer, sanal cihazı olan kanallarda ve işlenen mikrofonda çalışır.",
@@ -1817,7 +1817,7 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Sessize alma ışığı",
     L"Sabit",
     L"Nefes alan",
-    L"Deneysel, SteelSeries'in kendi tanımından ve henüz bir kulaklıkta denenmedi: düşük ses seviyesiyle başlayın. Yalnızca OpenChatMix çalışırken geçerlidir; uygulama kulaklık her bağlandığında veya açıldığında onu yeniden ayarlar.",
+    L"Deneysel, SteelSeries'in kendi tanımından ve henüz bir kulaklıkta denenmedi: düşük ses seviyesiyle başlayın. Yalnızca openSteel çalışırken geçerlidir; uygulama kulaklık her bağlandığında veya açıldığında onu yeniden ayarlar.",
     L"Kulak içi algılama",
     L"Surround ses",
     L"kutu",
@@ -1839,12 +1839,12 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Eklenti yanıt vermedi.",
     L"Ses çalarken de açık kalır",
     L"Ses, ekran koruyucuyu geciktirmez. Görselleştirici açıksa, bir şey çalarken yine önce o gösterilir.",
-    L"Ses çalarken de GameDAC ekranında oynar, böylece OLED yanmaz. GameDAC düğmesi ya da OpenChatMix'teki bir değişiklik, gecikme yeniden dolana kadar her zamanki ekranı geri getirir.",
+    L"Ses çalarken de GameDAC ekranında oynar, böylece OLED yanmaz. GameDAC düğmesi ya da openSteel'teki bir değişiklik, gecikme yeniden dolana kadar her zamanki ekranı geri getirir.",
     L"Düğme, tek basış",
     L"ANC aç/kapat",
     L"Şeffaflık aç/kapat",
     L"Hiçbir şey",
-    L"Deneysel ve yalnızca OpenChatMix çalışırken: kulaklığın düğmesine basmak ANC'yi açtığında mod hemen ardından değiştirilir, bu yüzden ANC yine de bir an açılır. ANC açıkken basmak onu yine kapatır: kulaklık bunu baz istasyonunun menüsüyle aynı şekilde bildirir. Çift basış ve menü eskisi gibi çalışır.",
+    L"Deneysel ve yalnızca openSteel çalışırken: kulaklığın düğmesine basmak ANC'yi açtığında mod hemen ardından değiştirilir, bu yüzden ANC yine de bir an açılır. ANC açıkken basmak onu yine kapatır: kulaklık bunu baz istasyonunun menüsüyle aynı şekilde bildirir. Çift basış ve menü eskisi gibi çalışır.",
     L"Oyun sesini artır",
     L"Oyun sesini azalt",
     L"Sohbet sesini artır",
@@ -1895,7 +1895,7 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Sprache",
     L"Mit Windows starten",
     L"Für Hotkeys",
-    L"OpenChatMix beenden",
+    L"openSteel beenden",
     L"Funktioniert mit jedem Headset oder Lautsprecher: Die Balance gilt für das Standardausgabegerät und wird mit Hotkeys oder dem Mausrad gesteuert. Das ChatMix-Rad und die Headset-Einstellungen funktionieren mit Arctis Nova Pro Wired und Wireless, Nova 7, 7X, 7 Gen 2, Nova Elite, Arctis 7+, Nova 5X und Arctis 7.",
     L"Öffnen",
     L"Einstellungen",
@@ -1938,7 +1938,7 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Headset ist aus",
     L"Warnen, wenn SteelSeries GG läuft",
     L"SteelSeries GG läuft",
-    L"Solange GG läuft, übernimmt es dein Headset. Beende GG, um OpenChatMix zu nutzen.",
+    L"Solange GG läuft, übernimmt es dein Headset. Beende GG, um openSteel zu nutzen.",
     L"Audio-Routing",
     L"Modus mit virtuellen Geräten",
     L"Spiel und Chat aus zwei virtuellen Audiogeräten mischen, statt die Lautstärke der Apps zu ändern.",
@@ -1977,7 +1977,7 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Wird auf dem GameDAC-Display angezeigt, solange kein Ton läuft, damit das OLED nicht einbrennt. Ton oder der Drehknopf des GameDAC holen die gewohnte Anzeige zurück.",
     L"Gerade angezeigt",
     L"Geräte mit dem Modus schalten",
-    L"Schaltet die Geräte für Spiel und Chat ein und macht sie zu Windows-Standardgeräten, solange der Modus läuft, und schaltet sie wieder aus, wenn er stoppt oder OpenChatMix beendet wird.",
+    L"Schaltet die Geräte für Spiel und Chat ein und macht sie zu Windows-Standardgeräten, solange der Modus läuft, und schaltet sie wieder aus, wenn er stoppt oder openSteel beendet wird.",
     L"Unten zwei beliebige virtuelle Audiokabel wählen; gängige werden automatisch ausgewählt.",
     L"Windows hat die Geräte nicht umgeschaltet",
     L"Mixer",
@@ -1987,7 +1987,7 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Diese Apps folgen der Chat-Seite der Balance.",
     L"Diese Apps ignorieren ChatMix; der Regler „Medien“ im Mixer bestimmt ihre Lautstärke.",
     L"Wiedergabe über",
-    L"Der Equalizer funktioniert im Modus mit virtuellen Geräten, in dem Spiel und Chat durch OpenChatMix laufen, sowie für das verarbeitete Mikrofon.",
+    L"Der Equalizer funktioniert im Modus mit virtuellen Geräten, in dem Spiel und Chat durch openSteel laufen, sowie für das verarbeitete Mikrofon.",
     L"Audioeinstellungen",
     L"Presets",
     L"Band",
@@ -2001,7 +2001,7 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Verstärkung",
     L"Vorverstärkung",
     L"Typ",
-    L"OpenChatMix",
+    L"openSteel",
     L"Aus SteelSeries GG",
     L"Darstellung",
     L"Design, Farbe, Hintergrund",
@@ -2119,7 +2119,7 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Macht leise Sprache lauter und laute Sprache leiser.",
     L"Equalizer",
     L"Plugins",
-    L"Effekte im Format VST 2 und VST 3 laufen nach den integrierten Schritten, von oben nach unten; ein Klick auf ein Plugin öffnet sein Fenster. Für KI-Rauschunterdrückung DeepFilterNet-OpenChatMix.dll aus den OpenChatMix-Releases auf GitHub hinzufügen oder, mit einer RTX-Grafikkarte von NVIDIA, NVAudioEffects.dll aus dem Audio Effects Redistributable von NVIDIA.",
+    L"Effekte im Format VST 2 und VST 3 laufen nach den integrierten Schritten, von oben nach unten; ein Klick auf ein Plugin öffnet sein Fenster. Für KI-Rauschunterdrückung DeepFilterNet-OpenChatMix.dll aus den openSteel-Releases auf GitHub hinzufügen oder, mit einer RTX-Grafikkarte von NVIDIA, NVAudioEffects.dll aus dem Audio Effects Redistributable von NVIDIA.",
     L"Plugin hinzufügen",
     L"Plugin auswählen",
     L"Plugins",
@@ -2149,7 +2149,7 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Das Umschalten nach einer Trennung und der Hotkey „Nächstes Ausgabegerät“ überspringen diese Geräte. Per Klick lässt sich eines trotzdem verwenden.",
     L"Jedes verbundene Gerät steht unter „Nie wechseln zu“.",
     L"Bei ausgeglichener Balance zeigt das Symbol den Akkustand des Headsets, beim Laden mit einem Blitz. Headsets, die keinen Akku melden, behalten die Balken.",
-    L"Willkommen bei OpenChatMix",
+    L"Willkommen bei openSteel",
     L"Spiel und Chat mit einem Regler ausbalancieren, auf jedem Headset oder Lautsprecher.",
     L"Ctrl + Alt + ← / → verschieben die Balance, Ctrl + Alt + ↓ gleicht sie aus. Ändern lassen sie sich unter Einstellungen → Hotkeys.",
     L"Bei einem SteelSeries-Headset mit ChatMix-Rad funktioniert auch das Rad.",
@@ -2160,7 +2160,7 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Discord und der Xbox-Partychat sind von Anfang an in „Chat“.",
     L"Zum Hinzufügen einer App eine Gruppe auf der Seite „Mixer“ öffnen; das Papierkorbsymbol entfernt sie wieder.",
     L"Extras bei Bedarf",
-    L"OpenChatMix bleibt schlank: Extras sind aus, bis du sie einschaltest, und belegen erst dann Speicher.",
+    L"openSteel bleibt schlank: Extras sind aus, bis du sie einschaltest, und belegen erst dann Speicher.",
     L"Die Gruppe „Medien“ und der Equalizer sind aus. Einschalten lassen sie sich unter Einstellungen → Audio.",
     L"Der Modus mit virtuellen Geräten gibt Spiel und Chat eigene Geräte, für Streams und Aufnahmen.",
     L"Die Mikrofonverarbeitung ergänzt Rauschunterdrückung, einen Equalizer und VST-Plugins.",
@@ -2168,13 +2168,13 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Ein paar Stellen, die einen Blick wert sind.",
     L"Einstellungen → Darstellung: Design, Farben und was das Infobereichssymbol bei ausgeglichener Balance zeigt, etwa den Akku.",
     L"Ein SteelSeries-Headset erhält einen Tab „Headset“ mit eigenen Einstellungen, vom Equalizer bis zum Mikrofon.",
-    L"OpenChatMix startet mit Windows. Das ändern oder diese Tour erneut öffnen kannst du unter Einstellungen → Allgemein.",
+    L"openSteel startet mit Windows. Das ändern oder diese Tour erneut öffnen kannst du unter Einstellungen → Allgemein.",
     L"Überspringen",
     L"Zurück",
     L"Weiter",
     L"Loslegen",
     L"Tour anzeigen",
-    L"Ein kurzer Blick darauf, was OpenChatMix kann",
+    L"Ein kurzer Blick darauf, was openSteel kann",
     L"Zurück",
     L"Panel geöffnet lassen",
     L"Panel wieder ausblenden lassen",
@@ -2231,7 +2231,7 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Unten rechts",
     L"Drittanbieter-Add-ons",
     L"GameSense-Programme auf dem GameDAC ohne GG",
-    L"Programme für SteelSeries GameSense können über OpenChatMix Nachrichten und mehr auf dem GameDAC-Display anzeigen, während SteelSeries GG geschlossen ist. OpenChatMix enthält keine solchen Programme: Du fügst ein vorhandenes hinzu, indem du seine Datei auswählst, und OpenChatMix startet es und zeigt an, was es sendet.",
+    L"Programme für SteelSeries GameSense können über openSteel Nachrichten und mehr auf dem GameDAC-Display anzeigen, während SteelSeries GG geschlossen ist. openSteel enthält keine solchen Programme: Du fügst ein vorhandenes hinzu, indem du seine Datei auswählst, und openSteel startet es und zeigt an, was es sendet.",
     L"SteelSeries GG läuft und zeigt diese Programme daher selbst an. Die Add-ons starten, sobald GG über sein Infobereichssymbol geschlossen wird.",
     L"Add-ons benötigen ein Headset mit Display, etwa das Arctis Nova Pro.",
     L"Datei nicht gefunden",
@@ -2239,7 +2239,7 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Wartet, bis GG geschlossen ist",
     L"Benötigt ein Headset mit Display",
     L"Läuft nicht",
-    L"Mit OpenChatMix starten",
+    L"Mit openSteel starten",
     L"Läuft, solange SteelSeries GG geschlossen ist, und stoppt, wenn GG startet.",
     L"Zeigt die Anzeigen, die das Programm für SteelSeries-Displays beschreibt.",
     L"Add-on entfernen",
@@ -2312,13 +2312,13 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Backup",
     L"Exportieren",
     L"Importieren",
-    L"Einstellungen, Presets und Plugins in einer ZIP-Datei. Der Import startet OpenChatMix neu und legt die aktuellen in Backups ab.",
+    L"Einstellungen, Presets und Plugins in einer ZIP-Datei. Der Import startet openSteel neu und legt die aktuellen in Backups ab.",
     L"Einstellungen exportieren",
     L"Einstellungen importieren",
-    L"OpenChatMix-Einstellungen",
+    L"openSteel-Einstellungen",
     L"Gespeichert:",
     L"Die Datei konnte nicht gespeichert werden.",
-    L"Diese Datei enthält keine OpenChatMix-Einstellungen.",
+    L"Diese Datei enthält keine openSteel-Einstellungen.",
     L"Nächstes Mikrofon",
     L"Kein anderes Mikrofon",
     L"Mikrofonverarbeitung ist aus",
@@ -2331,7 +2331,7 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Windows-Standard",
     L"Jede Gruppe kann ohne virtuelle Kabel auf einem eigenen Gerät wiedergeben, zum Beispiel Spiel und Chat auf dem Headset und Medien auf den Lautsprechern. Windows leitet die Apps der Gruppe dorthin, und ChatMix gleicht Spiel und Chat weiterhin aus.",
     L"VST-2- und VST-3-Effekte laufen auf diesem Kanal vor seiner Lautstärke, von oben nach unten; ein Klick auf ein Plugin öffnet sein Fenster.",
-    L"Gegen Rauschen in den Stimmen anderer hilft DeepFilterNet-OpenChatMix.dll aus den OpenChatMix-Releases auf GitHub.",
+    L"Gegen Rauschen in den Stimmen anderer hilft DeepFilterNet-OpenChatMix.dll aus den openSteel-Releases auf GitHub.",
     L"Latenz der Plugins",
     L"Niedrigere Werte lassen etwas vom Raum übrig, was natürlicher klingt; „Unbegrenzt“ entfernt so viel Rauschen wie möglich. Auf einem Kanal filtert DeepFilterNet den Mix beider Seiten und fügt etwa 30 ms hinzu.",
     L"Mithörton, Mikrofonarm",
@@ -2397,8 +2397,8 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Aux stummgeschaltet",
     L"Aux wieder hörbar",
     L"Einstellungen neben der App speichern",
-    L"Portabler Modus: Einstellungen, Presets und Plugin-Zustände liegen im Ordner von OpenChatMix.exe statt in %APPDATA% und wandern so mit. Das Umschalten verschiebt sie und startet OpenChatMix neu.",
-    L"Die Einstellungen konnten nicht verschoben werden. Der Ordner der App ist möglicherweise schreibgeschützt, etwa Program Files; OpenChatMix.exe in einen beschreibbaren Ordner verschieben.",
+    L"Portabler Modus: Einstellungen, Presets und Plugin-Zustände liegen im Ordner von openSteel.exe statt in %APPDATA% und wandern so mit. Das Umschalten verschiebt sie und startet openSteel neu.",
+    L"Die Einstellungen konnten nicht verschoben werden. Der Ordner der App ist möglicherweise schreibgeschützt, etwa Program Files; openSteel.exe in einen beschreibbaren Ordner verschieben.",
     L"Eigenes Gerät des Headsets",
     L"Dieses Headset hat eigene Geräte für Spiel und Chat, daher ist ein virtuelles Gerät hier optional. Ohne eines wird der Kanal direkt auf dem Headset wiedergegeben, ohne Equalizer oder Plugins.",
     L"Der Equalizer arbeitet auf Kanälen mit einem virtuellen Gerät und auf dem verarbeiteten Mikrofon.",
@@ -2434,7 +2434,7 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Stumm-LED",
     L"Konstant",
     L"Pulsierend",
-    L"Experimentell, nach der eigenen Beschreibung von SteelSeries und noch an keinem Headset getestet: Mit niedriger Lautstärke beginnen. Der Equalizer wirkt nur, solange OpenChatMix läuft; OpenChatMix setzt ihn neu, sobald sich das Headset verbindet oder einschaltet.",
+    L"Experimentell, nach der eigenen Beschreibung von SteelSeries und noch an keinem Headset getestet: Mit niedriger Lautstärke beginnen. Der Equalizer wirkt nur, solange openSteel läuft; openSteel setzt ihn neu, sobald sich das Headset verbindet oder einschaltet.",
     L"Ohrerkennung",
     L"Surround-Sound",
     L"Ladecase",
@@ -2456,12 +2456,12 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Das Add-on hat nicht geantwortet.",
     L"Auch bei Ton aktiv lassen",
     L"Ton hält den Bildschirmschoner nicht mehr auf. Der Visualizer erscheint, wenn er eingeschaltet ist, weiterhin zuerst, während etwas spielt.",
-    L"Läuft auf dem GameDAC-Display auch während der Tonwiedergabe, damit sich das OLED nicht einbrennt. Der Drehknopf des GameDAC oder eine Änderung in OpenChatMix bringt die übliche Anzeige zurück, bis die Wartezeit erneut abgelaufen ist.",
+    L"Läuft auf dem GameDAC-Display auch während der Tonwiedergabe, damit sich das OLED nicht einbrennt. Der Drehknopf des GameDAC oder eine Änderung in openSteel bringt die übliche Anzeige zurück, bis die Wartezeit erneut abgelaufen ist.",
     L"Taste, einfacher Druck",
     L"ANC ein/aus",
     L"Transparenz ein/aus",
     L"Nichts",
-    L"Experimentell und nur, solange OpenChatMix läuft: Wenn ein Druck ANC einschaltet, wechselt OpenChatMix gleich danach den Modus, sodass ANC trotzdem kurz eingeschaltet wird. Ein Druck bei eingeschaltetem ANC schaltet es weiterhin aus, da das Headset dies genauso meldet wie das Menü der Basisstation. Ein doppelter Druck und das Menü funktionieren wie bisher.",
+    L"Experimentell und nur, solange openSteel läuft: Wenn ein Druck ANC einschaltet, wechselt openSteel gleich danach den Modus, sodass ANC trotzdem kurz eingeschaltet wird. Ein Druck bei eingeschaltetem ANC schaltet es weiterhin aus, da das Headset dies genauso meldet wie das Menü der Basisstation. Ein doppelter Druck und das Menü funktionieren wie bisher.",
     L"Spiel lauter",
     L"Spiel leiser",
     L"Chat lauter",

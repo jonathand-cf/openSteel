@@ -52,9 +52,9 @@ std::wstring TaskName() {
     wchar_t user[257] = {};
     DWORD size = ARRAYSIZE(user);
     if (!GetUserNameW(user, &size)) {
-        return L"OpenChatMix";
+        return L"openSteel";
     }
-    return std::wstring(L"OpenChatMix (") + user + L")";
+    return std::wstring(L"openSteel (") + user + L")";
 }
 
 std::wstring XmlEscape(const std::wstring& text) {

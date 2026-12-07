@@ -23,10 +23,10 @@ namespace {
 
 constexpr size_t kMaxJsonBytes = 1 << 20;
 constexpr size_t kMaxExeBytes = 32 << 20;
-constexpr wchar_t kExeAsset[] = L"OpenChatMix.exe";
+constexpr wchar_t kExeAsset[] = L"openSteel.exe";
 constexpr wchar_t kSumsAsset[] = L"SHA256SUMS.txt";
 // The download handed to the administrator half, in the temp folder.
-constexpr wchar_t kStagedFile[] = L"OpenChatMix.exe.download";
+constexpr wchar_t kStagedFile[] = L"openSteel.exe.download";
 // How long the update waits for the administrator half, the consent prompt included.
 constexpr DWORD kElevatedInstallMs = 5 * 60 * 1000;
 
@@ -55,7 +55,7 @@ std::optional<std::string> HttpGet(const std::wstring& url, const wchar_t* accep
         path.append(parts.lpszExtraInfo, parts.dwExtraInfoLength);
     }
 
-    const std::wstring agent = std::wstring(L"OpenChatMix/") + APP_VERSION_WSTRING;
+    const std::wstring agent = std::wstring(L"openSteel/") + APP_VERSION_WSTRING;
     InternetHandle session{WinHttpOpen(agent.c_str(), WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
                                        WINHTTP_NO_PROXY_BYPASS, 0)};
     if (!session.handle) {

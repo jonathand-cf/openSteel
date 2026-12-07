@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0 — 2026-12-07
+
+- First openSteel release, forked from [OpenChatMix](https://github.com/Swiftlyx/OpenChatMix).
+- Arctis Pro Wireless: select and save hardware EQ presets (Balanced, Immersion, Performance,
+  Entertainment, Music, Voice and Profile 1), render the base station's OLED display, and use the
+  hardware preset in sound profiles.
+- Release builds are named `openSteel.exe` and are checked against releases from this repository.
+
+## Upstream history
+
+The entries below describe OpenChatMix releases before the openSteel fork.
+
 ## 3.1.1 — 2026-12-02
 
 - **Arctis Pro + GameDAC** (the first-generation GameDAC, `1280`, sound `1282`): commands of its own instead of the

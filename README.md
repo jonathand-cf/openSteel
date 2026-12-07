@@ -1,34 +1,33 @@
 <p align="center">
-  <img src="assets/OpenChatMix-256.png" width="112" alt="OpenChatMix icon">
+  <img src="assets/OpenChatMix-256.png" width="112" alt="openSteel icon inherited from upstream">
 </p>
 
-<h1 align="center">OpenChatMix</h1>
+<h1 align="center">openSteel</h1>
 
 <p align="center">
-  Lightweight ChatMix for any headset on Windows: balance game and chat, process your microphone,
-  and drive the ChatMix dial of SteelSeries Arctis headsets without SteelSeries GG or Sonar.
-</p>
-
-<p align="center">
-  <a href="https://swiftlyx.github.io/OpenChatMix/">Website</a> · English · <a href="README.uk.md">Українська</a>
+  An open-source alternative to SteelSeries GG for Arctis headsets on Windows, forked from
+  <a href="https://github.com/Swiftlyx/OpenChatMix">OpenChatMix</a>.
 </p>
 
 <p align="center">
-  OpenChatMix is free and open source. If you'd like to say thanks, you can support it on
-  <a href="https://ko-fi.com/swiftlyx">Ko-fi</a> or through a <a href="https://send.monobank.ua/jar/8C2ACvGoty">monobank jar</a>. Entirely optional:
-  bug reports and headset tests help just as much.
+  <a href="https://github.com/jonathand-cf/openSteel">Source</a> · Version 1.0.0
+</p>
+
+<p align="center">
+  openSteel is released under the MIT License. See <a href="LICENSE">LICENSE</a> and
+  <a href="THIRD_PARTY_NOTICES.md">third-party notices</a>.
 </p>
 
 ---
 
 ChatMix balances game audio against voice chat with one control: turn it one way and the game gets
-louder while chat gets quieter, turn it the other way and chat takes over. OpenChatMix brings that to
+louder while chat gets quieter, turn it the other way and chat takes over. openSteel brings that to
 any headset or speakers on Windows, with hotkeys, the mouse wheel or the panel, and adds a microphone
 chain with noise suppression, a compressor, an equalizer and VST plugins.
 
 On SteelSeries Arctis headsets it goes further. Their hardware ChatMix dial normally only works while
 [SteelSeries GG](https://steelseries.com/gg) and [Sonar](https://steelseries.com/gg/sonar) run: several background processes, hundreds of megabytes of RAM and a set of
-virtual audio devices. OpenChatMix talks to the headset directly over USB HID instead, and also
+virtual audio devices. openSteel talks to the headset directly over USB HID instead, and also
 covers its native settings.
 
 The balance is applied as per-app volume in Windows, so the sound keeps going straight to the
@@ -36,7 +35,7 @@ headset. If you prefer Sonar's way, an optional [virtual device mode](#virtual-d
 and Chat from two virtual audio cables instead. It is a single native executable that idles at 0% CPU
 and installs no drivers of its own.
 
-On its own OpenChatMix needs about 4 MB of memory. What you add on top costs its own: the microphone
+On its own openSteel needs about 4 MB of memory. What you add on top costs its own: the microphone
 chain and the equalizers a little, VST plugins as much as they need — a plugin with a neural network,
 such as a voice cleaner, can take hundreds of megabytes.
 
@@ -47,6 +46,13 @@ such as a voice cleaner, can take hundreds of megabytes.
   &nbsp;
   <img src="docs/screenshots/equalizer.png" width="260" alt="Equalizer">
 </p>
+
+## V1 highlights
+
+- Arctis Pro Wireless hardware sound presets: Balanced, Immersion, Performance, Entertainment, Music,
+  Voice and Profile 1. Changes are saved to the base station.
+- OLED display support for the Arctis Pro Wireless base station.
+- Sound profiles can select and restore the headset's hardware EQ preset.
 
 ## Contents
 
@@ -91,7 +97,7 @@ native settings, so GG and Sonar can stay closed:
 <summary>Show all features</summary>
 
 - **Hardware dial.** The GameDAC / base station dial drives the Game–Chat balance. While
-  OpenChatMix runs, the ChatMix icon is shown on the GameDAC display, so a glance tells you it is active.
+  openSteel runs, the ChatMix icon is shown on the GameDAC display, so a glance tells you it is active.
 - **Volume stays hardware.** Only ChatMix reports are used; turning the knob in volume mode keeps
   working as before, and a popup shows the volume as you turn it. The panel shows which mode the dial
   is in.
@@ -106,7 +112,7 @@ native settings, so GG and Sonar can stay closed:
   *Settings → Audio*.
 - **A device per group, no virtual cables needed.** *Settings → Audio → Audio routing* lets each group
   play on its own device, for example Game and Chat on the headset and Media on the speakers. Windows
-  sends the group's apps there (its per-app device, which OpenChatMix clears again when it exits), and
+  sends the group's apps there (its per-app device, which openSteel clears again when it exits), and
   ChatMix still balances Game and Chat wherever they play.
 - **Manual assignment.** Open a group and add any running app, or browse for an `.exe`, even if it
   is closed.
@@ -117,7 +123,7 @@ native settings, so GG and Sonar can stay closed:
   also the equalizers of the sound over Bluetooth and of the microphone), microphone volume, sidetone, mic
   mute LED, gain, volume limiter, GameDAC brightness and screen dimming, the line out (speakers, or a stream
   mix of the main sound, the aux input and the microphone), noise control (off, transparency or ANC; on the
-  Nova Elite also what a single press of the headset's button does, experimental and while OpenChatMix
+  Nova Elite also what a single press of the headset's button does, experimental and while openSteel
   runs), auto power-off, 2.4 GHz mode, Bluetooth options and the battery levels, the base station's spare
   battery included, depending on the headset.
 - **Game presets on the headset itself.** Any game preset (built-in or from Sonar) can be put on the
@@ -127,7 +133,7 @@ native settings, so GG and Sonar can stay closed:
 - **EQ presets as files.** Save the current curve, import presets from others, keep backups.
 - **Screensaver for the GameDAC display** (Nova Pro). While no sound plays, an animation, a clock or
   your own image or GIF keeps the OLED from burning in. Any sound brings the usual screen back; with
-  *Keep on while sound plays* only turning the knob or a change in OpenChatMix does, so the screensaver
+  *Keep on while sound plays* only turning the knob or a change in openSteel does, so the screensaver
   runs during games and music too. The *Screensaver on/off* hotkey keeps it on until you press it
   again, and *Test* on the *Headset* tab shows it for a few seconds. It also runs while SteelSeries GG
   is open and gives way to GG's own apps for the display (Discord, Now Playing, Spotify, Audio
@@ -141,10 +147,10 @@ native settings, so GG and Sonar can stay closed:
   browser do, and the bars then follow only those apps, without a voice in Discord. Turning the knob
   shows the usual screen for a moment.
 - **3rd party add-ons for the GameDAC screen** (Nova Pro). Programs made for SteelSeries GameSense can
-  show messages and more on the GameDAC while SteelSeries GG is closed. OpenChatMix includes no such
-  programs: you add one you already have by choosing its file, and OpenChatMix starts it and shows what
+  show messages and more on the GameDAC while SteelSeries GG is closed. openSteel includes no such
+  programs: you add one you already have by choosing its file, and openSteel starts it and shows what
   it sends. With a program for Discord, such as the one that comes with GG (`gamesense-discord-x64.exe`
-  in GG's folder; OpenChatMix knows one by "discord" in its file name), every event gets its own screen,
+  in GG's folder; openSteel knows one by "discord" in its file name), every event gets its own screen,
   as in GG's Engine: displays with an icon, a heading and the message, the name of who is talking or the
   channel, or an image, shown once, a number of times or while the event lasts.
 
@@ -241,7 +247,7 @@ native settings, so GG and Sonar can stay closed:
 - Starts with Windows, reconnects after sleep, unplugging or SteelSeries GG releasing the headset.
 - Warns once (and in the panel) if SteelSeries GG starts while a SteelSeries headset is connected;
   the warning can be hidden or turned off, and never appears for other headsets.
-- **Updates from GitHub** (optional): once a day OpenChatMix asks the project's GitHub releases for
+- **Updates from GitHub** (optional): once a day openSteel asks the project's GitHub releases for
   a newer version. *Install* downloads it, checks it against the release's `SHA256SUMS.txt` and
   restarts. In a folder only administrators may write to, such as Program Files or the root of the
   Windows drive, Windows asks for permission first. Turn the check off in *Settings → Updates*.
@@ -277,11 +283,11 @@ works with any headset.
 | Arctis Nova 7X / Diablo IV / WoW | `2206`, `2258`, `229E`, `22AD`, `22A4`, `22A5`, `223A`, `22A9`, `227A`, `22AB` | Untested — same protocol as Nova 7; `229E`, `22A5`, `22AD`, `22A9` and `22AB` use the Gen 2 protocol with the experimental equalizer |
 | Arctis Nova 5 / 5X | `2232`, `2253`, `2264` | Untested — Game and Chat may be swapped; the parametric equalizer as [HeadsetControl](https://github.com/Sapd/HeadsetControl) sends it is experimental |
 | Arctis Nova Elite | `2244`, `2270` | ✅ ChatMix dial, battery, settings and output switching work, reported by [@liquidshadowfoxx](https://github.com/liquidshadowfoxx) in [#6](https://github.com/Swiftlyx/OpenChatMix/issues/6); its own equalizers work, the main one, the Bluetooth one and the microphone's, reported by [@Lasfecas](https://github.com/Lasfecas) in [#6](https://github.com/Swiftlyx/OpenChatMix/issues/6) |
-| Arctis 7 (2017, 2019) | `1260`, `12AD` | Experimental: the battery, whether the headset is on, the six-band equalizer of the dongle's sound chip (only while OpenChatMix runs), microphone volume, sidetone, the mute light, the dongle's light while the headset is off, auto power-off and the dial's position; the dial mixes in the headset, and OpenChatMix gives Game and Chat its two devices, also in virtual device mode without cables. Asked for by [@HaYToKoRaZ](https://github.com/HaYToKoRaZ) in [#9](https://github.com/Swiftlyx/OpenChatMix/issues/9) |
+| Arctis 7 (2017, 2019) | `1260`, `12AD` | Experimental: the battery, whether the headset is on, the six-band equalizer of the dongle's sound chip (only while openSteel runs), microphone volume, sidetone, the mute light, the dongle's light while the headset is off, auto power-off and the dial's position; the dial mixes in the headset, and openSteel gives Game and Chat its two devices, also in virtual device mode without cables. Asked for by [@HaYToKoRaZ](https://github.com/HaYToKoRaZ) in [#9](https://github.com/Swiftlyx/OpenChatMix/issues/9) |
 | Arctis Pro | `1252` | Experimental: sidetone, lights and the dial's position, as on the Arctis 7 |
-| Arctis Pro + GameDAC | `1280`, sound `1282` | ✅ Sidetone, gain, surround sound (DTS), the line out, the screen's brightness and dimming, the ten-band equalizer with its presets and the color of each light (earcups, microphone, muted microphone) work, also when changed on the GameDAC, reported by [@Omjihn](https://github.com/Omjihn) in [#21](https://github.com/Swiftlyx/OpenChatMix/pull/21); the dial mixes in the GameDAC and is not read, and OpenChatMix gives Game and Chat its two devices |
+| Arctis Pro + GameDAC | `1280`, sound `1282` | ✅ Sidetone, gain, surround sound (DTS), the line out, the screen's brightness and dimming, the ten-band equalizer with its presets and the color of each light (earcups, microphone, muted microphone) work, also when changed on the GameDAC, reported by [@Omjihn](https://github.com/Omjihn) in [#21](https://github.com/Swiftlyx/OpenChatMix/pull/21); the dial mixes in the GameDAC and is not read, and openSteel gives Game and Chat its two devices |
 | Arctis 9 | `12C2`, `12C4` | Experimental: the battery and whether it charges, sidetone, surround sound, the choice of its five equalizer presets (numbered), auto power-off, Bluetooth with the headset and during calls, and the dial's position; Game and Chat on its two devices, as on the Arctis 7 |
-| Arctis Pro Wireless | `1290`, sound `1294` | Experimental: the battery, whether the headset is on, sidetone and auto power-off; the base station's knob mixes Game and Chat but cannot be read, so the panel stays in the middle |
+| Arctis Pro Wireless | `1290`, sound `1294` | Experimental: hardware EQ presets (Balanced, Immersion, Performance, Entertainment, Music, Voice and Profile 1), base-station OLED display, battery, headset state, sidetone and auto power-off; the base station's knob mixes Game and Chat but cannot be read, so the panel stays in the middle |
 | Arctis 1 Wireless / 1 Xbox / Cyberpunk 2077 / 7X / 7P | `12B3`, `12B6`, `12D0`, `12D2`, `12D7`, `12D5` | Experimental: the battery, whether the headset is on, sidetone and auto power-off; on the Arctis 1 Wireless also the microphone volume and the Arctis 7's equalizer; no dial, so the balance comes from the panel and the hotkeys |
 | Arctis Nova 7P / 7P Gen 2 | `220A`, `22A7`, `2298` | Experimental: as the Nova 7 (on `22A7` and `2298` as the Nova 7 Gen 2), without the sidetone: its dial sets the sidetone in the headset ([HeadsetControl #450](https://github.com/Sapd/HeadsetControl/issues/450)), so the balance comes from the panel and the hotkeys |
 | Arctis Nova 3 (wired) | `12EC` | Experimental: the six-band equalizer (±6 dB; the bands are numbered, as no description gives their frequencies), microphone volume, sidetone and the mute light; no dial |
@@ -289,7 +295,7 @@ works with any headset.
 | Arctis Nova 4 / 4X | `12F2`, `12F6` | Experimental, from [Linux-Arctis-Manager](https://github.com/elegos/Linux-Arctis-Manager) only: the battery, the dial, the equalizer, microphone volume, sidetone, the mute light, volume limiter and auto power-off |
 | Arctis Nova Pro Omni | `2290` | Experimental: as the Nova Elite, as SteelSeries describes it |
 | Arctis GameBuds / GameBuds X | `230A`, `2317` (cases `230C`, `231A`) | Experimental: the battery (the lower of the buds out of the case) and the case's, microphone volume, sidetone, noise control, volume limiter, in-ear detection and the parametric equalizer (peaks only for now); no dial |
-| Arctis 5 (2017, 2019, Dota 2, PUBG) | `1250`, `12AA`, `1251`, `12A8` | Experimental: the five-band equalizer of its chip (only while OpenChatMix runs) and sidetone; the dial mixes Game and Chat in the headset and is not read; wired, no battery |
+| Arctis 5 (2017, 2019, Dota 2, PUBG) | `1250`, `12AA`, `1251`, `12A8` | Experimental: the five-band equalizer of its chip (only while openSteel runs) and sidetone; the dial mixes Game and Chat in the headset and is not read; wired, no battery |
 
 The **Arctis 3** of every year plugs in by a 3.5 mm jack (or Bluetooth) and has nothing to control. The
 GameBuds' charging case (`230C`, `231A`) is read beside the GameBuds for its battery. The Arctis models from
@@ -318,23 +324,23 @@ USB capture of SteelSeries GG or Engine doing them ([how to make one](https://gi
 
 ## Getting started
 
-1. Download `OpenChatMix.exe` (or the zip) from the [Releases](../../releases) page.
+1. Download `openSteel.exe` (or the zip) from the [Releases](../../releases) page.
 2. Quit SteelSeries GG completely (tray icon → Exit) and disable it in
-   *Task Manager → Startup apps*. GG and OpenChatMix cannot control the headset at the same time.
+   *Task Manager → Startup apps*. GG and openSteel cannot control the headset at the same time.
 3. In *Settings → System → Sound*, choose the headset itself (for example
    *Headphones (Arctis Nova Pro)*) as the output device instead of *SteelSeries Sonar – Gaming*.
    In Discord and other apps, set the output to *Default* or to the headset. Prefer Sonar's setup
    with separate Game and Chat devices? See the [virtual device mode guide](#virtual-device-mode)
    further down.
-4. Run `OpenChatMix.exe`. A tray icon with two bars (Game and Chat) appears; click it to open the panel.
+4. Run `openSteel.exe`. A tray icon with two bars (Game and Chat) appears; click it to open the panel.
 
 The executable is not code-signed, so Windows SmartScreen may ask for confirmation on the first run
 (*More info → Run anyway*).
 
 **Antivirus warnings.** Some antivirus programs distrust new, unsigned executables, especially ones
 that talk to USB devices, start with Windows and can replace themselves when an update is
-installed. A warning about OpenChatMix is a false positive. To be sure you have the genuine file,
-compare `Get-FileHash OpenChatMix.exe` with `SHA256SUMS.txt` from the same release, read the source
+installed. A warning about openSteel is a false positive. To be sure you have the genuine file,
+compare `Get-FileHash openSteel.exe` with `SHA256SUMS.txt` from the same release, read the source
 code in this repository, or [build it yourself](#building-from-source). Please report false
 positives to your antivirus vendor; for Microsoft Defender use the
 [file submission page](https://www.microsoft.com/wdsi/filesubmission).
@@ -384,7 +390,7 @@ positives to your antivirus vendor; for Microsoft Defender use the
 | Language, startup, the tour | *Settings* → *General*. |
 | Keep the settings next to the app (portable) | *Settings* → *General* → *Keep settings next to the app*. |
 | Let the PC sleep with virtual devices or the processed microphone | *Settings* → *General* → *Let the computer sleep*. |
-| Back up the settings or move them to another PC | *Settings* → *General* → *Export* saves a ZIP named with the date and time; *Import* there takes one back and restarts OpenChatMix. The previous settings go to `%APPDATA%\OpenChatMix\Backups` first (next to `OpenChatMix.exe` when the settings are kept there), and both buttons open that folder until you pick another one. |
+| Back up the settings or move them to another PC | *Settings* → *General* → *Export* saves a ZIP named with the date and time; *Import* there takes one back and restarts openSteel. The previous settings go to `%APPDATA%\OpenChatMix\Backups` first (next to `openSteel.exe` when the settings are kept there), and both buttons open that folder until you pick another one. |
 | Recover the headset | Tray menu → *Reconnect headset*. |
 | Headset settings and EQ | *Headset* tab (shown when a supported headset is connected). |
 | Rename, copy or delete saved headset presets | *Headset* tab → the buttons beside each preset under *My presets*. Deleted presets go to the Recycle Bin. |
@@ -408,15 +414,15 @@ positives to your antivirus vendor; for Microsoft Defender use the
 | 3rd party add-ons for the GameDAC screen | Close SteelSeries GG, then *Settings* → *3rd party add-ons* → *Add* and pick the program, e.g. `C:\Program Files\SteelSeries\GG\apps\engine\engineApps\discord\gamesense-discord-x64.exe`. |
 | Track, weather and PC figures on the GameDAC | Download [`OpenChatMix-InfoScreen.exe`](https://github.com/Swiftlyx/OpenChatMix/releases/latest/download/OpenChatMix-InfoScreen.exe), add it under *Settings* → *3rd party add-ons* → *Add*, and choose what it shows on its page ([Info Screen](#info-screen-add-on-arctis-nova-pro)). |
 
-When OpenChatMix exits, every app it lowered plays at its own volume again and the GameDAC dial
+When openSteel exits, every app it lowered plays at its own volume again and the GameDAC dial
 returns to plain volume control. An app that exits while ChatMix lowers it also starts at its own
 volume next time.
 
-Headset settings are only sent when you change them in the panel; OpenChatMix never overwrites the
+Headset settings are only sent when you change them in the panel; openSteel never overwrites the
 headset's settings on its own. On the Nova Pro Wired the current EQ preset and curve, microphone
 volume, sidetone, gain and ChatMix balance are read from the GameDAC when it connects and after every
 change; display brightness and screen dimming are not reported by the device, so the panel shows the
-values last set from OpenChatMix.
+values last set from openSteel.
 
 When a preset stored on the headset (Flat, Bass Boost, Focus, Smiley) is active, the Headset tab shows
 its curve; choose *Custom* to edit the bands. *Game presets* puts a game preset on the headset as the
@@ -430,7 +436,7 @@ custom curve. If the current custom curve is not saved yet, it is first kept und
 <summary>Show the setup and how it works</summary>
 
 1. Install two virtual audio cables. Any virtual audio cables work; this free setup is tested with
-   OpenChatMix:
+   openSteel:
 
    | Role | Cable | License |
    | --- | --- | --- |
@@ -448,7 +454,7 @@ custom curve. If the current custom curve is not saved yet, it is first kept und
    *Chat* and, with their groups on, *Media* and *Aux*) has a row; open it to choose its virtual device and
    where it plays (*Same as the output* by default, or devices of its own in an order, see below). VB-Audio Hi-Fi
    Cable, Virtual Audio Cable and VB-CABLE A–D are recognized and assigned on their own, also when they
-   are installed while OpenChatMix runs. The output defaults to the connected headset.
+   are installed while openSteel runs. The output defaults to the connected headset.
 
    The *SteelSeries Sonar* devices that SteelSeries GG installs cannot be used: even with GG closed,
    Sonar passes their sound to the headset by itself, so everything would be heard twice.
@@ -459,12 +465,12 @@ custom curve. If the current custom curve is not saved yet, it is first kept und
 
 2. With *Switch devices with the mode* on (the default), the Game and Chat devices are enabled while
    the mode runs. Game becomes the Windows default output and Chat the default communications device.
-   When the mode is turned off or OpenChatMix exits, the previous defaults come back and both devices
+   When the mode is turned off or openSteel exits, the previous defaults come back and both devices
    are disabled again, so apps fall back to the headset instead of going silent.
 3. With *Send apps to their device* on (the default), apps in the Chat group play on the Chat device
    and all other apps on the Game device, as if chosen in Windows' per-app sound settings. Some apps
    switch only after a restart; apps with their own output setting (Discord, OBS) should use
-   *Default*. When the mode is turned off or OpenChatMix exits, these apps return to the default
+   *Default*. When the mode is turned off or openSteel exits, these apps return to the default
    device. Turn the option off to choose devices yourself.
 
 **A channel's own devices.** Turn off *Same as the output* on a channel's *Plays on* page, and the channel
@@ -486,20 +492,20 @@ The **Arctis 7** (2017, 2019) has Game and Chat devices of its own, mixed by its
 Chat need no virtual cable: by default they play straight on *Arctis 7 Game* and *Arctis 7 Chat*, and only
 Media and Aux take cables. Choose a cable on a channel's page to give that channel the equalizer and
 plugins; *Headset's own device* plays it without them. While the sound plays on other headphones, such as a
-Bluetooth pair, OpenChatMix mixes Game and Chat there itself, and the headset's dial still drives the balance.
-The dongle stays plugged in while the headset is off, so OpenChatMix asks it every 5 seconds whether the headset
+Bluetooth pair, openSteel mixes Game and Chat there itself, and the headset's dial still drives the balance.
+The dongle stays plugged in while the headset is off, so openSteel asks it every 5 seconds whether the headset
 is on, and device priority moves the sound to the next device when it is not. Until the dongle of a 2017 model has
 answered that, two 0% battery replies in a row count as switched off, as the dongle reports 0% then.
 
 **The Arctis 7's equalizer** (also on the Arctis 1 Wireless; experimental) sits in the sound chip of the dongle,
 with the six bands SteelSeries Engine showed: 64, 180, 500, 1400, 3900 Hz and 11 kHz, ±12 dB. The chip works
-nothing out itself: OpenChatMix computes each band's filter and writes it there, as SteelSeries Engine did. The
-chip keeps nothing, so the equalizer plays only while OpenChatMix runs, which sets it again whenever the headset
+nothing out itself: openSteel computes each band's filter and writes it there, as SteelSeries Engine did. The
+chip keeps nothing, so the equalizer plays only while openSteel runs, which sets it again whenever the headset
 connects or turns on. It follows SteelSeries' own description and is not yet confirmed on a headset, so try it at a
 low volume first. Engine's DTS Headphone:X was processing on the computer, and its compression levels are not
 described anywhere, so neither is here.
 
-OpenChatMix captures what is played on the two devices (WASAPI loopback) and plays it on the output
+openSteel captures what is played on the two devices (WASAPI loopback) and plays it on the output
 with the ChatMix balance applied, adding about 40 ms of latency. The panel shows what the bridge adds;
 the device's own delay comes on top (a few milliseconds over USB, far more over Bluetooth).
 
@@ -511,7 +517,7 @@ level above 0 dB, such as the +12 dB of Virtual Audio Cable at 100%, plays at th
 that record the Game or Chat device themselves, such as OBS, get the sound before ChatMix and the
 device volume, at full level.
 
-OpenChatMix cannot install a virtual audio device itself: that takes a signed kernel driver, and
+openSteel cannot install a virtual audio device itself: that takes a signed kernel driver, and
 bundling VB-CABLE with other software needs a distribution agreement with VB-Audio. The open-source
 virtual audio drivers available today are unsigned and only load in Windows test mode, which requires
 turning off Secure Boot and is refused by many anti-cheat systems.
@@ -523,7 +529,7 @@ turning off Secure Boot and is refused by many anti-cheat systems.
 <details>
 <summary>Show how the equalizer works</summary>
 
-In virtual device mode the Game and Chat audio passes through OpenChatMix, so it can be equalized
+In virtual device mode the Game and Chat audio passes through openSteel, so it can be equalized
 for any headset, SteelSeries or not. The *Equalizer* tab has a 10-band parametric EQ for each side,
 drawn like Sonar's: drag a numbered point to set its frequency and gain, scroll over it to make it
 wider or narrower (Q), double-click it to reset its gain. The graph stays in view while the band
@@ -548,7 +554,7 @@ Presets come from three places:
   Bass Cut, Less Nasal and Less Sibilance for the microphone;
 - the game, chat, media and microphone presets of SteelSeries GG, if it is installed: Sonar's, plus
   Engine's game and microphone presets that Sonar lacks. They are read from GG's local databases and are
-  not shipped with OpenChatMix;
+  not shipped with openSteel;
 - your own presets, saved as files in `%APPDATA%\OpenChatMix\Presets\Parametric`.
 
 The preset menus filter as you type. In an app profile, the *Game equalizer* menu starts with GG's
@@ -614,7 +620,7 @@ under *Processing order* to change it, for example to run a plugin before the no
   Click a plugin to open its own window; its settings are kept in `%APPDATA%\OpenChatMix\PluginStates`.
   Plugins run on their own thread, as mono; stereo plugins get the microphone on both sides.
 - **AI noise suppression** (optional): download [`DeepFilterNet-OpenChatMix.dll`](https://github.com/Swiftlyx/OpenChatMix/releases/latest/download/DeepFilterNet-OpenChatMix.dll) and add it under
-  *Plugins*. It is OpenChatMix's build of [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet), a neural network that removes noise more
+  *Plugins*. It is openSteel's build of [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet), a neural network that removes noise more
   thoroughly than RNNoise, with its DeepFilterNet3 model inside (about 17 MB). *Max noise reduction*
   (6–60 dB or unlimited) and *Post-filter* appear below the plugin list. It adds about 20 ms and takes
   about 3% of one CPU core; nothing of it is loaded until you add it.
@@ -629,7 +635,7 @@ Each microphone keeps its own noise suppression, equalizer, compressor, order an
 brings back what was set for it, or starts with the defaults.
 
 The chain adds about 30–50 ms of latency, depending on the devices. With *Keep levels* on,
-OpenChatMix sets both ends of the cable back to 100% and the microphone back to its level (100%, or what
+openSteel sets both ends of the cable back to 100% and the microphone back to its level (100%, or what
 its volume hotkeys set) whenever Windows or a call app changes them; mute stays yours. Windows' own "reduce other sounds during calls" leaves the
 processed microphone alone, and ducking only ever lowers the Game side of ChatMix.
 
@@ -650,12 +656,12 @@ Sound → All sound devices*. The output and microphone pickers also leave out v
 
 The GameDAC and the Nova Pro Wireless base station have a 128×64 OLED that shows the same screen for
 hours when nothing plays. The screensaver replaces it after a chosen delay (15 s to 10 min) without
-sound. Any sound, turning the knob or a change made in OpenChatMix brings the usual screen back at
+sound. Any sound, turning the knob or a change made in openSteel brings the usual screen back at
 once, so the level meters still show while audio plays. The *Screensaver on/off* hotkey keeps it on
-until you press it again, sound or not; turning the knob or a change made in OpenChatMix then shows
+until you press it again, sound or not; turning the knob or a change made in openSteel then shows
 the usual screen for three seconds. With *Keep on while sound plays* sound does not count toward the
 delay: the screensaver starts after it while a game or music plays too, and turning the knob or a
-change made in OpenChatMix shows the usual screen until the delay passes again. The visualizer, when
+change made in openSteel shows the usual screen until the delay passes again. The visualizer, when
 it is on, still shows first while something plays.
 
 <p align="center">
@@ -668,18 +674,18 @@ it is on, still shows first while something plays.
   play in real time — bring your own *Bad Apple!!*. A still image moves by a pixel every half minute.
   Large files are decoded on the display's own thread at low priority and never block the app; images
   over 100 megapixels, broken GIF frames and anything that runs out of memory are refused instead of
-  taking OpenChatMix down, and of very long GIFs the first part is played.
+  taking openSteel down, and of very long GIFs the first part is played.
 
 Each drawing report takes the GameDAC about 30 ms, so a full-screen animation runs at about
 15 frames per second; small moving objects update faster because only the changed area is sent.
-When OpenChatMix exits or the PC goes to sleep, the display is handed back to the GameDAC.
+When openSteel exits or the PC goes to sleep, the display is handed back to the GameDAC.
 
 **Visualizer.** *Headset → Visualizer* fills the screen with 32 bars from 20 Hz to 20 kHz, with falling
 peak marks, while something plays: music and video (an app that tells the media controls of Windows it
 plays) or any sound. With *Music and video* the bars follow only the apps that play, so a voice in
 Discord, the game or a notification sound stays out of them; with *Any sound* they follow everything the
 headset plays. It runs at about 17 to 23 frames a second, as fast as the GameDAC takes them. Turning the
-knob or a change made in OpenChatMix shows the usual screen for three seconds; a screensaver turned on
+knob or a change made in openSteel shows the usual screen for three seconds; a screensaver turned on
 by the hotkey goes first.
 
 **Add-on screens** ([3rd party add-ons](#features)) go over the screensaver, the visualizer or the
@@ -694,11 +700,11 @@ screensaver's place instead, after the same delay, and in the visualizer's while
 <details>
 <summary>Show what it shows, where the figures come from and how to set it up</summary>
 
-The Info Screen is an optional add-on: a small program of its own, not part of `OpenChatMix.exe`, that puts
+The Info Screen is an optional add-on: a small program of its own, not part of `openSteel.exe`, that puts
 what plays, the weather and the PC's figures on the GameDAC screen while the headset is idle.
 
 1. Download [`OpenChatMix-InfoScreen.exe`](https://github.com/Swiftlyx/OpenChatMix/releases/latest/download/OpenChatMix-InfoScreen.exe)
-   from the latest release and keep it in a folder of your choice, for example next to `OpenChatMix.exe`.
+   from the latest release and keep it in a folder of your choice, for example next to `openSteel.exe`.
 2. With SteelSeries GG closed, open *Settings* → *3rd party add-ons* → *Add* and pick the file.
 3. Its page in that list has the settings: each item on or off, the place for the weather (type a city, press
    Enter and pick yours from the list, which names the region, and the district where names repeat), °C or °F for
@@ -706,16 +712,16 @@ what plays, the weather and the PC's figures on the GameDAC screen while the hea
    list of the fans the sensors find). A change starts the add-on again with the new settings.
 
 <p align="center">
-  <img src="docs/screenshots/info-screen-settings.png" width="260" alt="The Info Screen's settings in OpenChatMix: now playing and weather">
-  <img src="docs/screenshots/info-screen-settings-pc.png" width="260" alt="The Info Screen's settings in OpenChatMix: memory and fans">
+  <img src="docs/screenshots/info-screen-settings.png" width="260" alt="The Info Screen's settings in openSteel: now playing and weather">
+  <img src="docs/screenshots/info-screen-settings-pc.png" width="260" alt="The Info Screen's settings in openSteel: memory and fans">
 </p>
 
 **When it shows.** In the screensaver's place: after the screensaver's delay without the headset or
-OpenChatMix being used and, unless *Keep on while sound plays* is on, without sound (the delay shows on
+openSteel being used and, unless *Keep on while sound plays* is on, without sound (the delay shows on
 the *Headset* tab even with no animation chosen), and while the *Screensaver on/off* hotkey keeps it on.
 While music or a video plays, the visualizer shows when it is on, and the Info Screen takes its place when
 it is off. When the music ends, the Info Screen comes back at once: sound that the visualizer or the Info
-Screen showed for does not count toward the delay. Turning the knob or a change made in OpenChatMix shows
+Screen showed for does not count toward the delay. Turning the knob or a change made in openSteel shows
 the GameDAC's own screen, as with the screensaver, and screens of other add-ons, such as Discord messages,
 still go over it. *Test* on the *Headset* tab tries the animation, not the Info Screen.
 
@@ -752,8 +758,8 @@ LibreHardwareMonitor.
 
 Without them the add-on can read these itself through [PawnIO](https://pawnio.eu/), the signed driver
 LibreHardwareMonitor uses, when PawnIO is installed. PawnIO opens only to programs run as administrator: tick *Run
-this program as an administrator* under *Properties* → *Compatibility* for both `OpenChatMix.exe` and
-`OpenChatMix-InfoScreen.exe` (OpenChatMix starts the add-on with its own rights, and Windows does not let a program
+this program as an administrator* under *Properties* → *Compatibility* for both `openSteel.exe` and
+`OpenChatMix-InfoScreen.exe` (openSteel starts the add-on with its own rights, and Windows does not let a program
 without them start one marked this way). The add-on then reads the temperature of AMD Ryzen processors (Tctl) and of
 Intel processors, and the fans of the motherboard's Nuvoton chip (NCT6779D to NCT6799D and NCT6701D, found on many
 ASUS, MSI and ASRock boards; the ITE chips of Gigabyte boards are not read), with their duty in percent. The chip
@@ -765,7 +771,7 @@ LibreHardwareMonitor do from their tables of boards; on other boards they are Fa
 mutexes they use. Without PawnIO, or without administrator rights, those items stay off the screen.
 
 Windows starts no program marked to run as administrator from its list of startup apps, so with *Start with
-Windows* on, OpenChatMix run as administrator starts through a Task Scheduler task instead, *OpenChatMix (your
+Windows* on, openSteel run as administrator starts through a Task Scheduler task instead, *openSteel (your
 user name)*. The task starts it as soon as you sign in, with no delay, and goes when the switch is turned off.
 
 A percentage needs the fan's control value: LibreHardwareMonitor pairs each fan with its control, a Nuvoton chip
@@ -776,7 +782,7 @@ minutes; a long track scrolls and extra fans take turns.
 
 **Privacy and cost.** The name you search for goes to Open-Meteo's geocoding when you press Enter, and the picked
 place's coordinates to Open-Meteo's forecast every 15 minutes; nothing else leaves the PC, and the add-on talks to
-OpenChatMix on 127.0.0.1 only. It takes about 9 MB of memory. While its screen shows it reads the sensors every
+openSteel on 127.0.0.1 only. It takes about 9 MB of memory. While its screen shows it reads the sensors every
 second and sends a frame when the picture changes, at most 4 a second (more while a long track scrolls; a spinning
 fan's icon changes it every time); otherwise it reads them every 5 seconds and sends a frame every 2. Searching
 for a place and opening the list of fans start the add-on once more for its answer.
@@ -793,7 +799,7 @@ Weather data by [Open-Meteo.com](https://open-meteo.com/), under [CC BY 4.0](htt
 <details>
 <summary>Show the details: HID reports, audio, microphone, GameDAC screen, settings</summary>
 
-**Headset.** OpenChatMix opens the vendor HID interface of the headset and uses these reports:
+**Headset.** openSteel opens the vendor HID interface of the headset and uses these reports:
 
 | Headset | Direction | Report | Meaning |
 | --- | --- | --- | --- |
@@ -836,7 +842,7 @@ Weather data by [Open-Meteo.com](https://open-meteo.com/), under [CC BY 4.0](htt
 device, so there is no extra audio path and no added latency. `IAudioSessionManager2` lists the apps
 and `IChannelAudioVolume` lowers them through the per-channel volume of their session, which Windows
 multiplies with the app's slider in the volume mixer. Windows keeps that volume for the app's next
-start, so OpenChatMix resets it as soon as the app exits. In virtual device mode loopback capture
+start, so openSteel resets it as soon as the app exits. In virtual device mode loopback capture
 takes the sound before the Windows volume of the Game and Chat devices, so the bridges read it
 (`IAudioEndpointVolume`) and apply it themselves. The screensaver watches the device's peak meter
 (`IAudioMeterInformation`). Without virtual devices the group meters also listen to each playing app
@@ -865,27 +871,27 @@ commands. The visualizer listens only while it shows and splits the sound into 3
 apps of all sessions that play, added together, through process loopback of their process trees, each
 found by the program of the app's Start menu entry or by its package. With *Any sound*, or when none
 of them is found, it hears the headset with WASAPI loopback (with *Music and video* the Game device
-while virtual devices run). To give way to SteelSeries GG's own apps for the display, OpenChatMix
+while virtual devices run). To give way to SteelSeries GG's own apps for the display, openSteel
 watches the I/O of their helper processes while GG runs and the screensaver is on
 (`GetProcessIoCounters`): the moment a helper hands GG something to show, the screensaver stops; the
 regular heartbeat each helper sends is learned and ignored. Add-ons talk to a GameSense receiver on
 127.0.0.1 with a free port, whose address goes into
 `%ProgramData%\SteelSeries\SteelSeries Engine 3\coreProps.json` while they run and is put back
 afterwards; requests a web page could send are refused. Add-ons run in a job object, so they end with
-OpenChatMix.
+openSteel.
 
 **For add-on authors.** Besides text, add-ons can send whole bitmaps as GameSense image frames: `image-data` in
 the handler, or `image-data-128x64` in an event's frame (the GameSense sizes 128×36 to 128×52 show centered). A few
-additions of OpenChatMix's own, which other GameSense receivers ignore: a handler with `"openchatmix-show": "idle"`
+additions of openSteel's own, which other GameSense receivers ignore: a handler with `"openchatmix-show": "idle"`
 makes its event's latest display the idle screen (in the screensaver's place, and in the visualizer's while the
 visualizer is off, for as long as the program sends it again within 10 seconds), and replies are
 `{"openchatmix-shown":true}` while it is on the display, so the program can draw less often while it is not. A
 program can describe its settings for its page in the panel as an RCDATA resource named `OPENCHATMIX_OPTIONS` (JSON
 with switches, choices, lists of checkmarks, text fields, searches, sections and hints, labels by language; see
-[`tools/infoscreen/options.json`](tools/infoscreen/options.json) and `src/addon_options.h`). OpenChatMix reads it
+[`tools/infoscreen/options.json`](tools/infoscreen/options.json) and `src/addon_options.h`). openSteel reads it
 without running the program, keeps the values in its own settings and starts the program with
 `--openchatmix-options "key=value;key=value"`, with `%`, `;`, `=`, `"`, `\` and control characters written as `%XX`.
-For a list the program fills itself and for a search, OpenChatMix runs it with `--openchatmix-query <key>`
+For a list the program fills itself and for a search, openSteel runs it with `--openchatmix-query <key>`
 (`--openchatmix-text` with what was typed, `--openchatmix-language` with the panel's language) and reads
 `{"choices": [{"value", "label"}]}` from its standard output.
 
@@ -905,8 +911,8 @@ Requirements: Windows 10 or 11 and Visual Studio 2022 (or the Build Tools) with 
 under `third_party/` (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 ```bat
-build.bat                      :: builds build\OpenChatMix.exe
-powershell -File package.ps1   :: builds and packages dist\OpenChatMix.exe, the Info Screen and the release zip
+build.bat                      :: builds build\openSteel.exe
+powershell -File package.ps1   :: builds and packages dist\openSteel.exe and openSteel-1.0.0-win-x64.zip
 tools\icongen\build.bat        :: regenerates assets\OpenChatMix.ico from code
 tools\preview\build.bat        :: builds build\preview\OpenChatMixPreview.exe (after build.bat)
 tools\infoscreen\build.bat     :: builds build\infoscreen\OpenChatMix-InfoScreen.exe, the Info Screen add-on
@@ -941,10 +947,10 @@ are in `src/ui/design.h`.
 
 **Collecting a log.** Turn on *Settings* → *General* → *Diagnostics* → *Write a log* and reproduce
 the problem; *Open the log folder* shows `OpenChatMix.log`. (Setting `Log=1` in
-`%APPDATA%\OpenChatMix\OpenChatMix.ini` while OpenChatMix is closed works too.) The log records every
-report from the headset. With a SteelSeries headset OpenChatMix does not support yet, the log lists its
+`%APPDATA%\OpenChatMix\OpenChatMix.ini` while openSteel is closed works too.) The log records every
+report from the headset. With a SteelSeries headset openSteel does not support yet, the log lists its
 HID collections and the reports it sends (only read, nothing is sent to it): turn the dial, press its
-buttons, then attach the log to an issue. If OpenChatMix stops responding while the log is on, it also
+buttons, then attach the log to an issue. If openSteel stops responding while the log is on, it also
 writes `OpenChatMix-hang-<time>.dmp` there; please attach that as well.
 
 <details>
@@ -953,7 +959,7 @@ writes `OpenChatMix-hang-<time>.dmp` there; please attach that as well.
 - **The dial does nothing or the volume knob seems dead.** Make sure SteelSeries GG / Sonar is not
   running — the panel shows a warning while it is. Then use *Reconnect headset* from the tray menu,
   or unplug and reconnect the headset.
-- **An app is not affected.** OpenChatMix controls apps that play through the headset (or through
+- **An app is not affected.** openSteel controls apps that play through the headset (or through
   the default output when no headset is connected). Check the app's output device.
 - **An app plays on the wrong device in virtual device mode.** Some apps keep their audio device
   until they restart. Apps with their own output setting must use *Default* to follow the Game or
@@ -983,7 +989,7 @@ writes `OpenChatMix-hang-<time>.dmp` there; please attach that as well.
   after no app plays into the virtual devices, and the microphone processing a minute after no app
   records the cable (unless you listen to it); the next app that plays or records opens them again, and
   the very start of its sound may be cut. An app that keeps its own stream open, such as a game or a
-  voice channel, keeps Windows awake as it would without OpenChatMix.
+  voice channel, keeps Windows awake as it would without openSteel.
 - **The visualizer does not show.** With *Music and video* it shows only while an app tells Windows it
   plays — its controls then appear in the Windows media flyout next to the volume. Some games and apps
   do not; choose *Any sound* for them.
@@ -992,15 +998,15 @@ writes `OpenChatMix-hang-<time>.dmp` there; please attach that as well.
   one shown there, choose *Any sound*.
 - **An add-on shows nothing.** Add-ons run only while SteelSeries GG is closed and a GameDAC with its
   display is connected; the *3rd party add-ons* page says what is missing. Some add-ons read GG's address
-  only when they start: turn *Start with OpenChatMix* off and on again on the add-on's page.
+  only when they start: turn *Start with openSteel* off and on again on the add-on's page.
 - **The Info Screen has no CPU temperature or case fans, or no weather.** The CPU temperature and the case fans
   need HWiNFO or LibreHardwareMonitor running, or PawnIO with both programs run as administrator
   ([where the figures come from](#info-screen-add-on-arctis-nova-pro)),
   and the weather a place it can find. `OpenChatMix-InfoScreen.exe --sources sources.txt` lists what the add-on
   finds, with the answer for the place you set.
-- **OpenChatMix does not start with Windows.** Check *Settings* → *General* → *Start with Windows*, and that
-  *OpenChatMix* is on under *Task Manager* → *Startup apps*. Run as administrator, it starts through the Task
-  Scheduler task *OpenChatMix (your user name)* instead, which OpenChatMix sets up the first time it runs as
+- **openSteel does not start with Windows.** Check *Settings* → *General* → *Start with Windows*, and that
+  *openSteel* is on under *Task Manager* → *Startup apps*. Run as administrator, it starts through the Task
+  Scheduler task *openSteel (your user name)* instead, which openSteel sets up the first time it runs as
   administrator.
 - **A plugin "could not be loaded".** Only 64-bit effect plugins work; instruments and 32-bit plugins
   do not. For a VST 3 bundle, choose the `.vst3` folder's inner file
@@ -1014,9 +1020,10 @@ writes `OpenChatMix-hang-<time>.dmp` there; please attach that as well.
 ## Acknowledgements
 
 Apart from RNNoise and the VST 3 SDK interfaces, which are included as marked, and DeepFilterNet in the
-optional plugin, OpenChatMix contains no code from the projects below, but it would not exist without the
+optional plugin, openSteel contains no code from the projects below, but it would not exist without the
 protocol details they documented:
 
+- Special thanks to [Chameth's reverse engineering of the Arctis Pro Wireless](https://chameth.com/reverse-engineering-arctis-pro-wireless-headset/) — documenting its protocol enabled openSteel's hardware EQ preset and OLED controls.
 - [nova-chatmix-linux](https://github.com/Dymstro/nova-chatmix-linux) by Dymstro — the Nova Pro
   ChatMix enable (`0x49`), ChatMix icon (`0x8D`) and `0x45` report format.
 - [HeadsetControl](https://github.com/Sapd/HeadsetControl) by Sapd and contributors — USB product IDs,
@@ -1070,14 +1077,14 @@ protocol details they documented:
 
 ## Disclaimer
 
-OpenChatMix is an independent project and is not affiliated with or endorsed by SteelSeries.
+openSteel is an independent project and is not affiliated with or endorsed by SteelSeries.
 SteelSeries, Arctis, GameDAC, Sonar and ChatMix are trademarks of SteelSeries ApS.
 
-OpenChatMix includes no SteelSeries software. A 3rd party add-on is a program you choose and run
-yourself; OpenChatMix starts the file you picked and understands GameSense, the protocol SteelSeries
+openSteel includes no SteelSeries software. A 3rd party add-on is a program you choose and run
+yourself; openSteel starts the file you picked and understands GameSense, the protocol SteelSeries
 publishes for programs that talk to its devices.
 
-OpenChatMix is provided as is, without warranty of any kind (see the [license](LICENSE)). It sends
+openSteel is provided as is, without warranty of any kind (see the [license](LICENSE)). It sends
 commands to your headset, and those marked experimental follow protocol descriptions without being
 confirmed on that headset. You use it at your own risk: the author is not liable for any damage to
 devices, hearing or data. Try experimental features at a low volume first.

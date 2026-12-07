@@ -6,7 +6,7 @@
 #include <string>
 
 // Updates from the GitHub releases of the project. Nothing but these requests leaves the PC.
-inline constexpr wchar_t kUpdateRepository[] = L"Swiftlyx/OpenChatMix";
+inline constexpr wchar_t kUpdateRepository[] = L"jonathand-cf/openSteel";
 // "<exe> --install-update <file> <sha256>": the administrator half of an update into a folder only
 // administrators may write to.
 inline constexpr wchar_t kInstallUpdateFlag[] = L"--install-update";
