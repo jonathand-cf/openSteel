@@ -1,4 +1,4 @@
-// Renders the OpenChatMix app icon with Direct2D and writes a multi-size .ico (PNG frames)
+// Renders the openSteel app icon with Direct2D and writes a multi-size .ico (PNG frames)
 // plus standalone PNG previews.
 //
 // Usage: icongen.exe <output directory> [size-strip.png]
@@ -53,7 +53,7 @@ ComPtr<ID2D1LinearGradientBrush> Gradient(ID2D1RenderTarget* target, D2D1_POINT_
 
 // A deep glass tile, a bright headset and warm/cool Game/Chat ear cups.
 // A small balance control makes the icon read as an audio mixer rather than generic headphones.
-void DrawIcon(ID2D1Factory* factory, ID2D1RenderTarget* target, UINT size, D2D1_POINT_2F origin) {
+void DrawLegacyIcon(ID2D1Factory* factory, ID2D1RenderTarget* target, UINT size, D2D1_POINT_2F origin) {
     const float scale = size / 256.0f;
     target->SetTransform(D2D1::Matrix3x2F::Scale(scale, scale) * D2D1::Matrix3x2F::Translation(origin.x, origin.y));
     const bool compact = size <= 24;
@@ -146,6 +146,64 @@ void DrawIcon(ID2D1Factory* factory, ID2D1RenderTarget* target, UINT size, D2D1_
     }
 }
 
+void DrawIcon(ID2D1Factory* factory, ID2D1RenderTarget* target, UINT size, D2D1_POINT_2F origin) {
+    const float scale = size / 256.0f;
+    target->SetTransform(D2D1::Matrix3x2F::Scale(scale, scale) * D2D1::Matrix3x2F::Translation(origin.x, origin.y));
+
+    ComPtr<ID2D1SolidColorBrush> tile;
+    ComPtr<ID2D1SolidColorBrush> headset;
+    target->CreateSolidColorBrush(Rgb(0xF95A38), &tile);
+    target->CreateSolidColorBrush(Rgb(0xFBF4E6), &headset);
+    target->FillRoundedRectangle(D2D1::RoundedRect({0.0f, 0.0f, 256.0f, 256.0f}, 19.0f, 19.0f), tile.Get());
+
+    ComPtr<ID2D1StrokeStyle> round;
+    factory->CreateStrokeStyle(D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
+                                                           D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND),
+                               nullptr, 0, &round);
+    const float stroke = size <= 24 ? 9.0f : 8.0f;
+
+    ComPtr<ID2D1PathGeometry> band;
+    ComPtr<ID2D1GeometrySink> sink;
+    factory->CreatePathGeometry(&band);
+    band->Open(&sink);
+    sink->BeginFigure({38.0f, 184.0f}, D2D1_FIGURE_BEGIN_HOLLOW);
+    sink->AddLine({38.0f, 122.0f});
+    sink->AddBezier(D2D1::BezierSegment({38.0f, 71.0f}, {78.0f, 30.0f}, {128.0f, 30.0f}));
+    sink->AddBezier(D2D1::BezierSegment({178.0f, 30.0f}, {218.0f, 71.0f}, {218.0f, 122.0f}));
+    sink->AddLine({218.0f, 184.0f});
+    sink->EndFigure(D2D1_FIGURE_END_OPEN);
+    sink->Close();
+    target->DrawGeometry(band.Get(), headset.Get(), stroke, round.Get());
+
+    ComPtr<ID2D1PathGeometry> innerBand;
+    factory->CreatePathGeometry(&innerBand);
+    innerBand->Open(&sink);
+    sink->BeginFigure({80.0f, 66.0f}, D2D1_FIGURE_BEGIN_HOLLOW);
+    sink->AddBezier(D2D1::BezierSegment({103.0f, 46.0f}, {153.0f, 46.0f}, {176.0f, 66.0f}));
+    sink->EndFigure(D2D1_FIGURE_END_OPEN);
+    sink->Close();
+    target->DrawGeometry(innerBand.Get(), headset.Get(), size <= 24 ? 8.0f : 7.0f, round.Get());
+
+    ComPtr<ID2D1PathGeometry> sides;
+    factory->CreatePathGeometry(&sides);
+    sides->Open(&sink);
+    sink->BeginFigure({63.0f, 151.0f}, D2D1_FIGURE_BEGIN_HOLLOW);
+    sink->AddBezier(D2D1::BezierSegment({55.0f, 157.0f}, {53.0f, 164.0f}, {53.0f, 171.0f}));
+    sink->AddLine({53.0f, 188.0f});
+    sink->AddBezier(D2D1::BezierSegment({53.0f, 196.0f}, {56.0f, 202.0f}, {63.0f, 207.0f}));
+    sink->EndFigure(D2D1_FIGURE_END_OPEN);
+    sink->BeginFigure({193.0f, 151.0f}, D2D1_FIGURE_BEGIN_HOLLOW);
+    sink->AddBezier(D2D1::BezierSegment({201.0f, 157.0f}, {203.0f, 164.0f}, {203.0f, 171.0f}));
+    sink->AddLine({203.0f, 188.0f});
+    sink->AddBezier(D2D1::BezierSegment({203.0f, 196.0f}, {200.0f, 202.0f}, {193.0f, 207.0f}));
+    sink->EndFigure(D2D1_FIGURE_END_OPEN);
+    sink->Close();
+    target->DrawGeometry(sides.Get(), headset.Get(), size <= 24 ? 8.0f : 7.0f, round.Get());
+
+    target->FillRoundedRectangle(D2D1::RoundedRect({64.0f, 149.0f, 94.0f, 230.0f}, 9.0f, 9.0f), headset.Get());
+    target->FillRoundedRectangle(D2D1::RoundedRect({162.0f, 149.0f, 192.0f, 230.0f}, 9.0f, 9.0f), headset.Get());
+}
+
 ComPtr<ID2D1RenderTarget> CreateTarget(ID2D1Factory* factory, IWICBitmap* bitmap) {
     ComPtr<ID2D1RenderTarget> target;
     const auto properties = D2D1::RenderTargetProperties(
@@ -191,58 +249,18 @@ std::vector<BYTE> EncodePng(IWICImagingFactory* wic, IWICBitmap* bitmap) {
     return bytes;
 }
 
-void DrawSourceIcon(IWICImagingFactory* wic, ID2D1RenderTarget* target, const std::wstring& sourcePath,
-                    UINT size, float x, float y) {
-    ComPtr<IWICBitmapDecoder> decoder;
-    if (FAILED(wic->CreateDecoderFromFilename(sourcePath.c_str(), nullptr, GENERIC_READ,
-                                              WICDecodeMetadataCacheOnLoad, &decoder))) {
-        return;
-    }
-    ComPtr<IWICBitmapFrameDecode> frame;
-    if (FAILED(decoder->GetFrame(0, &frame))) {
-        return;
-    }
-    ComPtr<IWICBitmapScaler> scaler;
-    if (FAILED(wic->CreateBitmapScaler(&scaler))) {
-        return;
-    }
-    if (FAILED(scaler->Initialize(frame.Get(), size, size, WICBitmapInterpolationModeFant))) {
-        return;
-    }
-    ComPtr<ID2D1Bitmap> bitmap;
-    if (SUCCEEDED(target->CreateBitmapFromWicBitmap(scaler.Get(), nullptr, &bitmap))) {
-        target->DrawBitmap(bitmap.Get(), D2D1::RectF(x, y, x + size, y + size));
-    }
-}
-
-std::vector<BYTE> RenderIconPng(IWICImagingFactory* wic, const std::wstring& sourcePath, UINT size) {
-    ComPtr<IWICBitmapDecoder> decoder;
-    if (FAILED(wic->CreateDecoderFromFilename(sourcePath.c_str(), nullptr, GENERIC_READ,
-                                              WICDecodeMetadataCacheOnLoad, &decoder))) {
-        return {};
-    }
-    ComPtr<IWICBitmapFrameDecode> frame;
-    if (FAILED(decoder->GetFrame(0, &frame))) {
-        return {};
-    }
-    ComPtr<IWICBitmapScaler> scaler;
-    if (FAILED(wic->CreateBitmapScaler(&scaler)) ||
-        FAILED(scaler->Initialize(frame.Get(), size, size, WICBitmapInterpolationModeFant))) {
-        return {};
-    }
-    ComPtr<IWICBitmapSource> converted;
-    if (FAILED(WICConvertBitmapSource(GUID_WICPixelFormat32bppPBGRA, scaler.Get(), &converted))) {
-        return {};
-    }
+std::vector<BYTE> RenderIconPng(ID2D1Factory* factory, IWICImagingFactory* wic, UINT size) {
     ComPtr<IWICBitmap> bitmap;
-    if (FAILED(wic->CreateBitmapFromSource(converted.Get(), WICBitmapCacheOnLoad, &bitmap))) {
-        return {};
-    }
+    wic->CreateBitmap(size, size, GUID_WICPixelFormat32bppPBGRA, WICBitmapCacheOnLoad, &bitmap);
+    ComPtr<ID2D1RenderTarget> target = CreateTarget(factory, bitmap.Get());
+    target->BeginDraw();
+    target->Clear({0.0f, 0.0f, 0.0f, 0.0f});
+    DrawIcon(factory, target.Get(), size, {0.0f, 0.0f});
+    target->EndDraw();
     return EncodePng(wic, bitmap.Get());
 }
 
-std::vector<BYTE> RenderStripPng(ID2D1Factory* factory, IWICImagingFactory* wic,
-                                 const std::wstring& sourcePath) {
+std::vector<BYTE> RenderStripPng(ID2D1Factory* factory, IWICImagingFactory* wic) {
     constexpr UINT kGap = 24;
     constexpr UINT kRowHeight = 128 + 2 * kGap;
     UINT width = kGap;
@@ -264,7 +282,7 @@ std::vector<BYTE> RenderStripPng(ID2D1Factory* factory, IWICImagingFactory* wic,
         float x = kGap;
         for (const UINT size : kStripSizes) {
             const float y = static_cast<float>(row * kRowHeight + kGap + (128 - size) / 2);
-            DrawSourceIcon(wic, target.Get(), sourcePath, size, x, y);
+            DrawIcon(factory, target.Get(), size, {x, y});
             x += size + kGap;
         }
     }
@@ -315,11 +333,9 @@ int wmain(int argc, wchar_t** argv) {
         D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, factory.GetAddressOf());
         ComPtr<IWICImagingFactory> wic;
         CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&wic));
-        const std::wstring sourcePath = directory + L"\\opensteel2.png";
-
         std::vector<std::vector<BYTE>> frames;
         for (const UINT size : kIconSizes) {
-            frames.push_back(RenderIconPng(wic.Get(), sourcePath, size));
+            frames.push_back(RenderIconPng(factory.Get(), wic.Get(), size));
         }
         std::vector<BYTE> icon(sizeof(IconDir) + frames.size() * sizeof(IconDirEntry));
         auto* header = reinterpret_cast<IconDir*>(icon.data());
@@ -342,10 +358,10 @@ int wmain(int argc, wchar_t** argv) {
         }
         for (const UINT size : kPreviewSizes) {
             WriteFileBytes(directory + L"\\openSteel-" + std::to_wstring(size) + L".png",
-                           RenderIconPng(wic.Get(), sourcePath, size));
+                           RenderIconPng(factory.Get(), wic.Get(), size));
         }
         if (argc > 2) {
-            WriteFileBytes(argv[2], RenderStripPng(factory.Get(), wic.Get(), sourcePath));
+            WriteFileBytes(argv[2], RenderStripPng(factory.Get(), wic.Get()));
         }
     }
     CoUninitialize();

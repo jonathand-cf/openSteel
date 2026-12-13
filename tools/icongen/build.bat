@@ -1,5 +1,5 @@
 @echo off
-rem Builds icongen.exe and regenerates assets\openSteel.ico and the PNG previews from opensteel2.png.
+rem Builds icongen.exe and regenerates the vector-rendered app icon and PNG previews.
 setlocal
 cd /d "%~dp0"
 set "PATH=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer;%PATH%"
@@ -9,4 +9,5 @@ if not exist obj mkdir obj
 cl /nologo /std:c++20 /O2 /EHsc /utf-8 /DUNICODE /D_UNICODE /Foobj\ /Feobj\icongen.exe icongen.cpp ^
     /link d2d1.lib windowscodecs.lib ole32.lib || exit /b 1
 obj\icongen.exe "%~dp0..\..\assets" || exit /b 1
+copy /y "%~dp0..\..\assets\openSteel-256.png" "%~dp0..\..\docs\site\icon.png" >nul || exit /b 1
 echo Icons written to assets\openSteel.ico, openSteel-256.png and openSteel-512.png
