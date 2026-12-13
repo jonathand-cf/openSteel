@@ -1,7 +1,7 @@
 // OpenChatMix Preview: the real panel with a simulated headset, to look at every page and setting.
 //
 // It opens no device, changes no Windows setting (default devices, autostart, hotkeys, app routing) and runs no
-// audio, microphone or add-on. Settings are copied from %APPDATA%\OpenChatMix at each start into the folder of the
+// audio, microphone or add-on. Settings are copied from %APPDATA%\openSteel at each start into the folder of the
 // executable, where the preview keeps them (portable mode), so the real settings are never written.
 // The tray icon's menu chooses the headset and its state: model, battery, Bluetooth, SteelSeries GG, updates.
 //
@@ -1142,12 +1142,12 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
 // The real settings, copied next to the executable, so the preview keeps its own (portable mode).
 bool PrepareSettings() {
     const std::wstring folder = ExeDirectory();
-    g.iniPath = folder + L"\\OpenChatMix.ini";
+    g.iniPath = folder + L"\\openSteel.ini";
     wchar_t appData[MAX_PATH] = {};
     const DWORD length = GetEnvironmentVariableW(L"APPDATA", appData, MAX_PATH);
-    const std::wstring real = length && length < MAX_PATH ? std::wstring(appData) + L"\\OpenChatMix" : L"";
+    const std::wstring real = length && length < MAX_PATH ? std::wstring(appData) + L"\\openSteel" : L"";
     if (g.screenshots || real.empty() || _wcsicmp(real.c_str(), folder.c_str()) == 0 ||
-        !CopyFileW((real + L"\\OpenChatMix.ini").c_str(), g.iniPath.c_str(), FALSE)) {
+        !CopyFileW((real + L"\\openSteel.ini").c_str(), g.iniPath.c_str(), FALSE)) {
         // Without settings to copy the preview starts with the defaults; the file still marks the folder as its own.
         if (GetFileAttributesW(g.iniPath.c_str()) == INVALID_FILE_ATTRIBUTES) {
             HANDLE file = CreateFileW(g.iniPath.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);

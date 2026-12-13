@@ -497,7 +497,7 @@ constexpr std::array<const wchar_t*, kCount> kEnglish = {
     L"Mode",  // NoiseMode
     L"Diagnostics",  // LogSection
     L"Write a log",  // LogEnabled
-    L"OpenChatMix.log records what the headset reports and any errors, for bug reports on GitHub. It may contain device and app names; turn it off when you are done.",  // LogHint
+    L"openSteel.log records what the headset reports and any errors, for bug reports on GitHub. It may contain device and app names; turn it off when you are done.",  // LogHint
     L"Open the log folder",  // LogFolder
     L"For the knob in volume mode",  // VolumePopup
     L"Shows the headset volume when the knob on the GameDAC or base station turns.",  // VolumePopupHint
@@ -1114,7 +1114,7 @@ constexpr std::array<const wchar_t*, kCount> kUkrainian = {
     L"Режим",
     L"Діагностика",
     L"Вести лог",
-    L"OpenChatMix.log записує, що повідомляє гарнітура, і помилки, для звітів про баги на GitHub. Він може містити назви пристроїв і програм; вимкніть його, коли закінчите.",
+    L"openSteel.log записує, що повідомляє гарнітура, і помилки, для звітів про баги на GitHub. Він може містити назви пристроїв і програм; вимкніть його, коли закінчите.",
     L"Відкрити папку з логом",
     L"Для коліщатка в режимі гучності",
     L"Показує гучність навушників під час обертання коліщатка на GameDAC або базовій станції.",
@@ -1731,7 +1731,7 @@ constexpr std::array<const wchar_t*, kCount> kTurkish = {
     L"Mod",
     L"Tanılama",
     L"Günlük yaz",
-    L"OpenChatMix.log, GitHub'daki hata bildirimleri için kulaklığın bildirdiklerini ve hataları kaydeder. Cihaz ve uygulama adları içerebilir; işiniz bitince kapatın.",
+    L"openSteel.log, GitHub'daki hata bildirimleri için kulaklığın bildirdiklerini ve hataları kaydeder. Cihaz ve uygulama adları içerebilir; işiniz bitince kapatın.",
     L"Günlük klasörünü aç",
     L"Ses modundaki düğme için",
     L"GameDAC veya baz istasyonundaki düğme döndüğünde kulaklığın ses düzeyini gösterir.",
@@ -2348,7 +2348,7 @@ constexpr std::array<const wchar_t*, kCount> kGerman = {
     L"Modus",
     L"Diagnose",
     L"Protokoll schreiben",
-    L"OpenChatMix.log zeichnet auf, was das Headset meldet, und alle Fehler, für Fehlerberichte auf GitHub. Das Protokoll kann Geräte- und App-Namen enthalten; danach am besten wieder ausschalten.",
+    L"openSteel.log zeichnet auf, was das Headset meldet, und alle Fehler, für Fehlerberichte auf GitHub. Das Protokoll kann Geräte- und App-Namen enthalten; danach am besten wieder ausschalten.",
     L"Protokollordner öffnen",
     L"Für den Drehknopf im Lautstärkemodus",
     L"Zeigt die Headset-Lautstärke, wenn der Drehknopf am GameDAC oder an der Basisstation gedreht wird.",

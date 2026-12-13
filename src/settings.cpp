@@ -50,7 +50,7 @@ constexpr const wchar_t* kMicStageNames[] = {L"noise", L"eq", L"compressor", L"p
 constexpr wchar_t kRunKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 constexpr wchar_t kRunValue[] = L"OpenChatMix";
 constexpr wchar_t kLegacyRunValue[] = L"NovaChatMix";
-constexpr wchar_t kConfigFile[] = L"OpenChatMix.ini";
+constexpr wchar_t kConfigFile[] = L"openSteel.ini";
 constexpr wchar_t kPathSeparator = L'|';
 constexpr const wchar_t* kHotkeyKeys[kHotkeyCount] = {L"HotkeyTowardGame", L"HotkeyTowardChat", L"HotkeyCenter",
                                                        L"HotkeyMuteGame", L"HotkeyMuteChat", L"HotkeyMuteMedia",
@@ -958,7 +958,7 @@ std::wstring AppDataDirectory() {
     PWSTR appData = nullptr;
     std::wstring directory = ExeDirectory();
     if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_RoamingAppData, 0, nullptr, &appData))) {
-        directory = std::wstring(appData) + L"\\OpenChatMix";
+        directory = std::wstring(appData) + L"\\openSteel";
         CreateDirectoryW(directory.c_str(), nullptr);
     }
     CoTaskMemFree(appData);

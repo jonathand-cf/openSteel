@@ -37,6 +37,6 @@ body:
   - type: textarea
     id: log
     attributes:
-      label: OpenChatMix.log
-      description: Set `Log=1` in `%APPDATA%\OpenChatMix\OpenChatMix.ini`, restart OpenChatMix, reproduce the problem and attach the log.
+      label: openSteel.log
+      description: Set `Log=1` in `%APPDATA%\openSteel\openSteel.ini`, restart openSteel, reproduce the problem and attach the log.
       render: text

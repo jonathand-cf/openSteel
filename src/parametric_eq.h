@@ -92,7 +92,7 @@ std::vector<NamedEq> SonarEqPresets(EqChannel channel);
 // game's install first, then those whose names match the game's or its file's. Empty without GG.
 std::vector<std::wstring> SuggestedEqPresets(const std::wstring& exePath, const std::wstring& appName);
 
-// Preset files (JSON) in %APPDATA%\OpenChatMix\Presets\Parametric.
+// Preset files (JSON) in %APPDATA%\openSteel\Presets\Parametric.
 std::wstring ParametricPresetDirectory();
 std::vector<NamedEq> LoadParametricPresets();
 std::optional<NamedEq> ReadParametricPreset(const std::wstring& path);

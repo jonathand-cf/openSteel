@@ -386,15 +386,15 @@ positives to your antivirus vendor; for Microsoft Defender use the
 | Use the panel from the keyboard | `Tab` / `Shift + Tab` move between controls, `Enter` (or `Space`) presses, the arrows change sliders and values, `Esc` goes back. |
 | Undo an equalizer change | *Equalizer* or *Headset* tab: `Ctrl + Z`; `Ctrl + Y` or `Ctrl + Shift + Z` redoes it. Up to 100 steps; in a number field the typing comes first. |
 | Hotkeys, popups and their corner, battery warning | *Settings* → *Hotkeys* / *Notifications*. |
-| Write a log for a bug report | *Settings* → *General* → *Diagnostics* → *Write a log*; *Open the log folder* shows `OpenChatMix.log`. |
+| Write a log for a bug report | *Settings* → *General* → *Diagnostics* → *Write a log*; *Open the log folder* shows `openSteel.log`. |
 | Language, startup, the tour | *Settings* → *General*. |
 | Keep the settings next to the app (portable) | *Settings* → *General* → *Keep settings next to the app*. |
 | Let the PC sleep with virtual devices or the processed microphone | *Settings* → *General* → *Let the computer sleep*. |
-| Back up the settings or move them to another PC | *Settings* → *General* → *Export* saves a ZIP named with the date and time; *Import* there takes one back and restarts openSteel. The previous settings go to `%APPDATA%\OpenChatMix\Backups` first (next to `openSteel.exe` when the settings are kept there), and both buttons open that folder until you pick another one. |
+| Back up the settings or move them to another PC | *Settings* → *General* → *Export* saves a ZIP named with the date and time; *Import* there takes one back and restarts openSteel. The previous settings go to `%APPDATA%\openSteel\Backups` first (next to `openSteel.exe` when the settings are kept there), and both buttons open that folder until you pick another one. |
 | Recover the headset | Tray menu → *Reconnect headset*. |
 | Headset settings and EQ | *Headset* tab (shown when a supported headset is connected). |
 | Rename, copy or delete saved headset presets | *Headset* tab → the buttons beside each preset under *My presets*. Deleted presets go to the Recycle Bin. |
-| Save, import or back up EQ presets | *Headset* tab → *Save* / *Import* / *Folder*. Presets live in `%APPDATA%\OpenChatMix\Presets`. |
+| Save, import or back up EQ presets | *Headset* tab → *Save* / *Import* / *Folder*. Presets live in `%APPDATA%\openSteel\Presets`. |
 | Screensaver on the GameDAC | *Headset* tab → *Screensaver* → pick an animation and the delay, and turn on *Keep on while sound plays* to run it during games and music too; the *Screensaver on/off* hotkey keeps it on until pressed again. |
 | Line out: speakers or a stream mix | *Headset* tab → *Line out* (GameDAC); in *Streaming* set the main sound, aux input and microphone levels. |
 | Virtual device mode, Media and Aux groups, equalizer, ducking | *Settings* → *Audio*. |
@@ -555,7 +555,7 @@ Presets come from three places:
 - the game, chat, media and microphone presets of SteelSeries GG, if it is installed: Sonar's, plus
   Engine's game and microphone presets that Sonar lacks. They are read from GG's local databases and are
   not shipped with openSteel;
-- your own presets, saved as files in `%APPDATA%\OpenChatMix\Presets\Parametric`.
+- your own presets, saved as files in `%APPDATA%\openSteel\Presets\Parametric`.
 
 The preset menus filter as you type. In an app profile, the *Game equalizer* menu starts with GG's
 presets made for that game, under *For this game*.
@@ -574,7 +574,7 @@ channel's own sample rate, before its volume, so a compressor does not undo the 
 sound stops they get silence until their latency and reverb tail have played out (at most 3 seconds).
 The hint above the list shows what they delay the channel by. Nothing is loaded for a channel without
 plugins; they load with virtual device mode and the equalizer, and their settings are kept in
-`%APPDATA%\OpenChatMix\PluginStates`. On Chat, [`DeepFilterNet-OpenChatMix.dll`](https://github.com/Swiftlyx/OpenChatMix/releases/latest/download/DeepFilterNet-OpenChatMix.dll)
+`%APPDATA%\openSteel\PluginStates`. On Chat, [`DeepFilterNet-OpenChatMix.dll`](https://github.com/Swiftlyx/OpenChatMix/releases/latest/download/DeepFilterNet-OpenChatMix.dll)
 removes noise from the voices of others: it filters the mix of both sides at 48 kHz and adds about 30 ms.
 NVIDIA's `NVAudioEffects.dll` (see [Microphone](#microphone)) works there too, at 48 kHz.
 
@@ -617,7 +617,7 @@ under *Processing order* to change it, for example to run a plugin before the no
 - **Compressor** (Light, Medium, Strong): makes quiet speech louder and loud speech quieter, and keeps
   the room noise between words down instead of raising it.
 - **Plugins**: any VST 2 (`.dll`) or VST 3 (`.vst3`) effect, top to bottom; drag them to reorder.
-  Click a plugin to open its own window; its settings are kept in `%APPDATA%\OpenChatMix\PluginStates`.
+  Click a plugin to open its own window; its settings are kept in `%APPDATA%\openSteel\PluginStates`.
   Plugins run on their own thread, as mono; stereo plugins get the microphone on both sides.
 - **AI noise suppression** (optional): download [`DeepFilterNet-OpenChatMix.dll`](https://github.com/Swiftlyx/OpenChatMix/releases/latest/download/DeepFilterNet-OpenChatMix.dll) and add it under
   *Plugins*. It is openSteel's build of [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet), a neural network that removes noise more
@@ -895,9 +895,9 @@ For a list the program fills itself and for a search, openSteel runs it with `--
 (`--openchatmix-text` with what was typed, `--openchatmix-language` with the panel's language) and reads
 `{"choices": [{"value", "label"}]}` from its standard output.
 
-**Settings** live in `%APPDATA%\OpenChatMix\OpenChatMix.ini`. In portable mode (*Settings → General → Keep
+**Settings** live in `%APPDATA%\openSteel\openSteel.ini`. In portable mode (*Settings → General → Keep
 settings next to the app*) they live next to the executable instead, with the presets and plugin states; an
-`OpenChatMix.ini` placed there by hand does the same.
+`openSteel.ini` placed there by hand does the same.
 
 </details>
 
@@ -946,8 +946,8 @@ are in `src/ui/design.h`.
 ## Troubleshooting
 
 **Collecting a log.** Turn on *Settings* → *General* → *Diagnostics* → *Write a log* and reproduce
-the problem; *Open the log folder* shows `OpenChatMix.log`. (Setting `Log=1` in
-`%APPDATA%\OpenChatMix\OpenChatMix.ini` while openSteel is closed works too.) The log records every
+the problem; *Open the log folder* shows `openSteel.log`. (Setting `Log=1` in
+`%APPDATA%\openSteel\openSteel.ini` while openSteel is closed works too.) The log records every
 report from the headset. With a SteelSeries headset openSteel does not support yet, the log lists its
 HID collections and the reports it sends (only read, nothing is sent to it): turn the dial, press its
 buttons, then attach the log to an issue. If openSteel stops responding while the log is on, it also

@@ -6,5 +6,5 @@ tools/icongen/obj/
 *.res
 *.pdb
 *.ilk
-OpenChatMix.ini
-OpenChatMix.log
+openSteel.ini
+openSteel.log

@@ -16,7 +16,7 @@
 
 namespace {
 
-constexpr const wchar_t* kIniName = L"OpenChatMix.ini";
+constexpr const wchar_t* kIniName = L"openSteel.ini";
 constexpr const wchar_t* kFolders[] = {L"Presets", L"PluginStates"};
 constexpr LONGLONG kMaxFileBytes = 64ll << 20;  // Settings take a few hundred kilobytes at most.
 

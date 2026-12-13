@@ -11,9 +11,9 @@ A log helps a lot:
 
 1. Quit OpenChatMix from the tray menu (*Quit*). It saves its settings when it exits, so a change made
    while it runs would be undone.
-2. Set `Log=1` in `%APPDATA%\OpenChatMix\OpenChatMix.ini`.
+2. Set `Log=1` in `%APPDATA%\openSteel\openSteel.ini`.
 3. Start OpenChatMix and reproduce the problem.
-4. Attach `OpenChatMix.log` from the same folder. If OpenChatMix stopped responding, attach the
+4. Attach `openSteel.log` from the same folder. If OpenChatMix stopped responding, attach the
    `OpenChatMix-hang-<time>.dmp` file there too.
 
 The log can contain device and app names and file paths, which may include your Windows user name;

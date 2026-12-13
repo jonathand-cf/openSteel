@@ -3059,7 +3059,7 @@ void ApplyLogSetting() {
         LogClose();
         return;
     }
-    LogOpen(directory + L"\\OpenChatMix.log");
+    LogOpen(directory + L"\\openSteel.log");
     Log("log on: %s %s", Utf8(ExePath()).c_str(), APP_VERSION_STRING);
     g_app.hangWatch.Start(g_app.window, directory);
     if (g_app.device.IsOpen()) {
@@ -4977,7 +4977,7 @@ bool Host::OnPortableChanged(bool portable) {
         return false;
     }
     // The settings saved on the way out go to their new place.
-    g_app.iniPath = to + L"\\OpenChatMix.ini";
+    g_app.iniPath = to + L"\\openSteel.ini";
     if (!RestartApp(L"--restart")) {
         return false;
     }
@@ -5546,14 +5546,14 @@ int WINAPI wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE, _In_ PWSTR, _In
     if (importPending) {
         DeleteFileW(pendingImport.c_str());
     }
-    g_app.iniPath = configDirectory + L"\\OpenChatMix.ini";
+    g_app.iniPath = configDirectory + L"\\openSteel.ini";
     const std::wstring legacyIni = ExeDirectory() + L"\\NovaChatMix.ini";
     const bool migrate = GetFileAttributesW(g_app.iniPath.c_str()) == INVALID_FILE_ATTRIBUTES &&
                          GetFileAttributesW(legacyIni.c_str()) != INVALID_FILE_ATTRIBUTES;
     g_app.settings = LoadSettings(migrate ? legacyIni : g_app.iniPath);
     SetLanguage(g_app.settings.language);
     if (g_app.settings.log) {
-        LogOpen(configDirectory + L"\\OpenChatMix.log");
+        LogOpen(configDirectory + L"\\openSteel.log");
     }
     Log("start: %s", Utf8(ExePath()).c_str());
     if (importPending) {

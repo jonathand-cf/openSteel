@@ -2,12 +2,12 @@
 
 #include <string>
 
-// Settings travel as one ZIP archive: OpenChatMix.ini with the Presets and PluginStates folders beside it.
+// Settings travel as one ZIP archive: openSteel.ini with the Presets and PluginStates folders beside it.
 
 // Writes the settings files of configDirectory to zipPath; replaces a file already there.
 bool ExportSettings(const std::wstring& configDirectory, const std::wstring& zipPath);
 
-// Whether a file is a settings archive: OpenChatMix.ini with a [ChatMix] section, stored without
+// Whether a file is a settings archive: openSteel.ini with a [ChatMix] section, stored without
 // compression, and only safe paths inside the settings folders.
 bool IsSettingsArchive(const std::wstring& zipPath);
 

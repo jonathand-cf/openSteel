@@ -330,7 +330,7 @@ struct Settings {
     std::map<std::wstring, KeptSound<MicSound>> otherMics;
     bool checkUpdates = true;                          // Look for a newer release on GitHub once a day.
     long long lastUpdateCheck = 0;                     // Unix time of the last successful check.
-    bool log = false;                                  // Write OpenChatMix.log into the config directory.
+    bool log = false;                                  // Write openSteel.log into the config directory.
     // Heartbeat size learned per SteelSeries GG screen helper, so it is known right after a start.
     std::map<std::wstring, std::vector<unsigned long long>> ggHeartbeats;
     std::vector<AddOnSettings> addOns;
@@ -360,10 +360,10 @@ void PutMicSound(Settings& settings, const MicSound& sound);
 
 std::wstring ExePath();
 std::wstring ExeDirectory();
-// Next to the executable when OpenChatMix.ini already lives there (portable mode),
-// otherwise %APPDATA%\OpenChatMix. The directory is created on demand.
+// Next to the executable when openSteel.ini already lives there (portable mode),
+// otherwise %APPDATA%\openSteel. The directory is created on demand.
 std::wstring ConfigDirectory();
-// %APPDATA%\OpenChatMix, created on demand, whether or not the settings are portable; the executable's folder if
+// %APPDATA%\openSteel, created on demand, whether or not the settings are portable; the executable's folder if
 // Windows has no application data folder.
 std::wstring AppDataDirectory();
 // Writes the Log key at once, for the switch in Settings; Save keeps a Log key that exists.

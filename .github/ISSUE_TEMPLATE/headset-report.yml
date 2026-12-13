@@ -6,8 +6,8 @@ body:
     attributes:
       value: |
         Thanks for testing! Reports for untested models help most when a log is attached.
-        To make one, set `Log=1` in `%APPDATA%\OpenChatMix\OpenChatMix.ini`, restart OpenChatMix,
-        turn the ChatMix dial a few times and open the panel, then attach `OpenChatMix.log` from the same folder.
+        To make one, set `Log=1` in `%APPDATA%\openSteel\openSteel.ini`, restart openSteel,
+        turn the ChatMix dial a few times and open the panel, then attach `openSteel.log` from the same folder.
   - type: input
     id: model
     attributes:
@@ -50,6 +50,6 @@ body:
   - type: textarea
     id: log
     attributes:
-      label: OpenChatMix.log
+      label: openSteel.log
       description: Paste the log or attach the file.
       render: text
