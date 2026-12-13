@@ -1,5 +1,5 @@
 @echo off
-rem Builds icongen.exe and regenerates assets\openSteel.ico and the PNG previews.
+rem Builds icongen.exe and regenerates assets\openSteel.ico and the PNG previews from opensteel2.png.
 setlocal
 cd /d "%~dp0"
 set "PATH=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer;%PATH%"

@@ -557,11 +557,8 @@ void TrayTargets(float& game, float& chat, float& morph) {
 }
 
 HICON TrayIconNow() {
-    const TrayMotion& tray = g_app.tray;
-    const BatteryReading reading = CurrentBattery();
-    const BatteryMark battery{std::max(0, reading.level) / 100.0f, reading.charging};
-    return CreateLevelIcon(GetSystemMetrics(SM_CXSMICON), tray.game, tray.chat, TrayColors(), tray.mark, tray.morph,
-                           battery);
+    HICON resourceIcon = LoadIconW(g_app.instance, MAKEINTRESOURCEW(IDI_APP));
+    return resourceIcon ? CopyIcon(resourceIcon) : nullptr;
 }
 
 // Advances the tray springs by dt; returns whether they are still moving. With reduced motion, and

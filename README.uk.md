@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jonathand-cf/openSteel">Source</a> · Версія 1.0.0
+  <a href="https://github.com/jonathand-cf/openSteel">Source</a> · Версія 1.1.0
 </p>
 
 <p align="center">

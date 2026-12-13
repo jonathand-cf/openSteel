@@ -191,18 +191,58 @@ std::vector<BYTE> EncodePng(IWICImagingFactory* wic, IWICBitmap* bitmap) {
     return bytes;
 }
 
-std::vector<BYTE> RenderIconPng(ID2D1Factory* factory, IWICImagingFactory* wic, UINT size) {
+void DrawSourceIcon(IWICImagingFactory* wic, ID2D1RenderTarget* target, const std::wstring& sourcePath,
+                    UINT size, float x, float y) {
+    ComPtr<IWICBitmapDecoder> decoder;
+    if (FAILED(wic->CreateDecoderFromFilename(sourcePath.c_str(), nullptr, GENERIC_READ,
+                                              WICDecodeMetadataCacheOnLoad, &decoder))) {
+        return;
+    }
+    ComPtr<IWICBitmapFrameDecode> frame;
+    if (FAILED(decoder->GetFrame(0, &frame))) {
+        return;
+    }
+    ComPtr<IWICBitmapScaler> scaler;
+    if (FAILED(wic->CreateBitmapScaler(&scaler))) {
+        return;
+    }
+    if (FAILED(scaler->Initialize(frame.Get(), size, size, WICBitmapInterpolationModeFant))) {
+        return;
+    }
+    ComPtr<ID2D1Bitmap> bitmap;
+    if (SUCCEEDED(target->CreateBitmapFromWicBitmap(scaler.Get(), nullptr, &bitmap))) {
+        target->DrawBitmap(bitmap.Get(), D2D1::RectF(x, y, x + size, y + size));
+    }
+}
+
+std::vector<BYTE> RenderIconPng(IWICImagingFactory* wic, const std::wstring& sourcePath, UINT size) {
+    ComPtr<IWICBitmapDecoder> decoder;
+    if (FAILED(wic->CreateDecoderFromFilename(sourcePath.c_str(), nullptr, GENERIC_READ,
+                                              WICDecodeMetadataCacheOnLoad, &decoder))) {
+        return {};
+    }
+    ComPtr<IWICBitmapFrameDecode> frame;
+    if (FAILED(decoder->GetFrame(0, &frame))) {
+        return {};
+    }
+    ComPtr<IWICBitmapScaler> scaler;
+    if (FAILED(wic->CreateBitmapScaler(&scaler)) ||
+        FAILED(scaler->Initialize(frame.Get(), size, size, WICBitmapInterpolationModeFant))) {
+        return {};
+    }
+    ComPtr<IWICBitmapSource> converted;
+    if (FAILED(WICConvertBitmapSource(GUID_WICPixelFormat32bppPBGRA, scaler.Get(), &converted))) {
+        return {};
+    }
     ComPtr<IWICBitmap> bitmap;
-    wic->CreateBitmap(size, size, GUID_WICPixelFormat32bppPBGRA, WICBitmapCacheOnLoad, &bitmap);
-    ComPtr<ID2D1RenderTarget> target = CreateTarget(factory, bitmap.Get());
-    target->BeginDraw();
-    target->Clear({0.0f, 0.0f, 0.0f, 0.0f});
-    DrawIcon(factory, target.Get(), size, {0.0f, 0.0f});
-    target->EndDraw();
+    if (FAILED(wic->CreateBitmapFromSource(converted.Get(), WICBitmapCacheOnLoad, &bitmap))) {
+        return {};
+    }
     return EncodePng(wic, bitmap.Get());
 }
 
-std::vector<BYTE> RenderStripPng(ID2D1Factory* factory, IWICImagingFactory* wic) {
+std::vector<BYTE> RenderStripPng(ID2D1Factory* factory, IWICImagingFactory* wic,
+                                 const std::wstring& sourcePath) {
     constexpr UINT kGap = 24;
     constexpr UINT kRowHeight = 128 + 2 * kGap;
     UINT width = kGap;
@@ -224,7 +264,7 @@ std::vector<BYTE> RenderStripPng(ID2D1Factory* factory, IWICImagingFactory* wic)
         float x = kGap;
         for (const UINT size : kStripSizes) {
             const float y = static_cast<float>(row * kRowHeight + kGap + (128 - size) / 2);
-            DrawIcon(factory, target.Get(), size, {x, y});
+            DrawSourceIcon(wic, target.Get(), sourcePath, size, x, y);
             x += size + kGap;
         }
     }
@@ -275,10 +315,11 @@ int wmain(int argc, wchar_t** argv) {
         D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, factory.GetAddressOf());
         ComPtr<IWICImagingFactory> wic;
         CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&wic));
+        const std::wstring sourcePath = directory + L"\\opensteel2.png";
 
         std::vector<std::vector<BYTE>> frames;
         for (const UINT size : kIconSizes) {
-            frames.push_back(RenderIconPng(factory.Get(), wic.Get(), size));
+            frames.push_back(RenderIconPng(wic.Get(), sourcePath, size));
         }
         std::vector<BYTE> icon(sizeof(IconDir) + frames.size() * sizeof(IconDirEntry));
         auto* header = reinterpret_cast<IconDir*>(icon.data());
@@ -301,10 +342,10 @@ int wmain(int argc, wchar_t** argv) {
         }
         for (const UINT size : kPreviewSizes) {
             WriteFileBytes(directory + L"\\openSteel-" + std::to_wstring(size) + L".png",
-                           RenderIconPng(factory.Get(), wic.Get(), size));
+                           RenderIconPng(wic.Get(), sourcePath, size));
         }
         if (argc > 2) {
-            WriteFileBytes(argv[2], RenderStripPng(factory.Get(), wic.Get()));
+            WriteFileBytes(argv[2], RenderStripPng(factory.Get(), wic.Get(), sourcePath));
         }
     }
     CoUninitialize();

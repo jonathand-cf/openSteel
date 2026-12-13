@@ -1,12 +1,18 @@
 # Changelog
 
+## 1.1.0 — 2026-12-07
+
+- Replaced the inherited app icon with openSteel-branded icon assets.
+- Refined dark-theme surface tones and translucency across contrast levels.
+- Improved update checks for repositories where GitHub's latest release is a prerelease, while excluding drafts.
+
 ## 1.0.0 — 2026-12-07
 
 - First openSteel release, forked from [OpenChatMix](https://github.com/Swiftlyx/OpenChatMix).
 - Arctis Pro Wireless: select and save hardware EQ presets (Balanced, Immersion, Performance,
   Entertainment, Music, Voice and Profile 1), render the base station's OLED display, and use the
   hardware preset in sound profiles.
-- Release builds are named `openSteel.exe` and are checked against releases from this repository.
+- Rebranded the executable, updater and release packaging from OpenChatMix to openSteel; updates now come from this repository.
 
 ## Upstream history
 

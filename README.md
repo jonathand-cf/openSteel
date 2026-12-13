@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jonathand-cf/openSteel">Source</a> · Version 1.0.0
+  <a href="https://github.com/jonathand-cf/openSteel">Source</a> · Version 1.1.0
 </p>
 
 <p align="center">
@@ -912,7 +912,7 @@ under `third_party/` (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 ```bat
 build.bat                      :: builds build\openSteel.exe
-powershell -File package.ps1   :: builds and packages dist\openSteel.exe and openSteel-1.0.0-win-x64.zip
+powershell -File package.ps1   :: builds and packages dist\openSteel.exe and openSteel-1.1.0-win-x64.zip
 tools\icongen\build.bat        :: regenerates assets\openSteel.ico from code
 tools\preview\build.bat        :: builds build\preview\OpenChatMixPreview.exe (after build.bat)
 tools\infoscreen\build.bat     :: builds build\infoscreen\OpenChatMix-InfoScreen.exe, the Info Screen add-on
