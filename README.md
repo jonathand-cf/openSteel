@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/openSteel-256.png" width="112" alt="openSteel icon">
+  <img src="assets/openSteel-256.png" width="156" alt="openSteel icon">
 </p>
 
 <h1 align="center">openSteel</h1>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jonathand-cf/openSteel">Source</a> · Version 1.1.0
+  <a href="https://github.com/jonathand-cf/openSteel">Source</a> · Version 1.2.0
 </p>
 
 <p align="center">
@@ -36,16 +36,8 @@ and Chat from two virtual audio cables instead. It is a single native executable
 and installs no drivers of its own.
 
 On its own openSteel needs about 4 MB of memory. What you add on top costs its own: the microphone
-chain and the equalizers a little, VST plugins as much as they need — a plugin with a neural network,
+chain and the equalizers a little, VST plugins as much as they need a plugin with a neural network,
 such as a voice cleaner, can take hundreds of megabytes.
-
-<p align="center">
-  <img src="docs/screenshots/mixer.png" width="260" alt="Mixer panel">
-  &nbsp;
-  <img src="docs/screenshots/headset.png" width="260" alt="Headset settings">
-  &nbsp;
-  <img src="docs/screenshots/equalizer.png" width="260" alt="Equalizer">
-</p>
 
 ## V1 highlights
 
@@ -56,7 +48,7 @@ such as a voice cleaner, can take hundreds of megabytes.
 
 ## Contents
 
-- [Works with any headset](#works-with-any-headset) · [SteelSeries Arctis](#steelseries-arctis-one-app-instead-of-steelseries-gg) · [Features](#features) · [Supported headsets](#supported-headsets) · [Help wanted](#help-wanted-data-from-your-headset)
+- [Works with any headset](#works-with-any-headset) · [SteelSeries Arctis](#steelseries-arctis-one-app-instead-of-steelseries-gg) · [Features](#features) · [Supported headsets](#supported-headsets)
 - [Getting started](#getting-started) · [Quick guide](#quick-guide) · [Usage](#usage)
 - Guides: [Virtual device mode](#virtual-device-mode) · [Equalizer](#equalizer) · [Microphone](#microphone) · [Screensaver and visualizer](#screensaver-and-visualizer-arctis-nova-pro) · [Info Screen add-on](#info-screen-add-on-arctis-nova-pro)
 - [How it works](#how-it-works) · [Building from source](#building-from-source) · [Troubleshooting](#troubleshooting) · [Acknowledgements](#acknowledgements) · [Disclaimer](#disclaimer) · [License](#license)
@@ -304,23 +296,6 @@ reports whether it charges. A capture of what SteelSeries GG reads ([Wireshark](
 
 Reports for other models are very welcome — see [Troubleshooting](#troubleshooting) for how to
 collect a log.
-
-### Help wanted: data from your headset
-
-Most models above are marked experimental: their support follows public descriptions of the protocol that
-nobody has checked on that headset yet, so there is no guarantee every function works. If you own one, a log
-with a line on what worked (*Settings → General → Diagnostics → Write a log*) already helps a lot. Some things need more: a
-USB capture of SteelSeries GG or Engine doing them ([how to make one](https://github.com/Swiftlyx/OpenChatMix/issues/6#issuecomment-6323667127)).
-
-| Headset | What a capture would add |
-|---|---|
-| Arctis 9 | Its own equalizer (no source gives the conversion for its chip), and the names and curves of its five presets, which the app can only number |
-| Arctis 9X | Any support at all: it talks to the computer through another SteelSeries channel than plain HID |
-| Arctis Nova 7 Gen 2 | The filter types other than peaks |
-| Arctis Pro Wireless | The equalizer: what one step of its values is in decibels |
-| Arctis 5 | Noise reduction and compression, as Engine set their levels |
-| Arctis 7 | Compression, as Engine sets its levels (Off, Low, Medium, High) |
-| Arctis GameBuds | The equalizer beyond peaks |
 
 ## Getting started
 

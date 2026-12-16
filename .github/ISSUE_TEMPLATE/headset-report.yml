@@ -1,5 +1,5 @@
 name: Headset report
-description: Tell us how OpenChatMix works with your headset, especially an untested model.
+description: Tell us how openSteel works with your headset, especially an untested model.
 labels: ["headset"]
 body:
   - type: markdown
@@ -18,9 +18,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: OpenChatMix version
+      label: openSteel version
       description: Shown at the bottom of the Settings tab.
-      placeholder: "1.0.0"
+      placeholder: "1.2.0"
     validations:
       required: true
   - type: dropdown

@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in OpenChatMix does not work as expected.
+description: Something in openSteel does not work as expected.
 labels: ["bug"]
 body:
   - type: textarea
@@ -12,7 +12,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: OpenChatMix version
+      label: openSteel version
       description: Shown at the bottom of the Settings tab.
       placeholder: "1.0.0"
     validations:

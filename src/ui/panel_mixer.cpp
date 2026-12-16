@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "../app.h"
+#include "../resource.h"
 #include "panel.h"
 #include "panel_internal.h"
 #include "widgets.h"
@@ -152,17 +153,21 @@ std::wstring Panel::HotkeyHint() const {
 float Panel::DrawMixerHeader() {
     const Palette& p = P();
 
-    // App mark: two pills mirroring the current Game and Chat levels.
-    const float gameLevel = Animate(AnimKey(kIdMark, 0), gameMuted_ ? 0.0f : levels_.game / 100.0f,
-                                    design::kSpringSlowSpatial);
-    const float chatLevel = Animate(AnimKey(kIdMark, 1), chatMuted_ ? 0.0f : levels_.chat / 100.0f,
-                                     design::kSpringSlowSpatial);
-    auto pill = [&](float x, float level, D2D1_COLOR_F color) {
-        const float height = 8.0f + 20.0f * std::max(0.0f, level);
-        canvas_.FillRound({x, 42.0f - height, x + 8.0f, 42.0f}, 4.0f, color);
-    };
-    pill(kInset - 6.0f, gameLevel, p.primary);
-    pill(kInset + 6.0f, chatLevel, p.tertiary);
+    constexpr wchar_t kAppIconKey[] = L"resource:app-icon";
+    auto icon = icons_.find(kAppIconKey);
+    if (icon == icons_.end()) {
+        HICON resourceIcon = static_cast<HICON>(
+            LoadImageW(instance_, MAKEINTRESOURCEW(IDI_APP), IMAGE_ICON, 24, 24, LR_DEFAULTCOLOR));
+        Microsoft::WRL::ComPtr<ID2D1Bitmap> bitmap;
+        if (resourceIcon) {
+            bitmap = canvas_.BitmapFromIcon(resourceIcon);
+            DestroyIcon(resourceIcon);
+        }
+        icon = icons_.emplace(kAppIconKey, bitmap).first;
+    }
+    if (icon->second) {
+        canvas_.Bitmap(icon->second.Get(), {kInset - 4.0f, 7.0f, kInset + 20.0f, 31.0f});
+    }
     const float textLeft = kInset + 24.0f;
     const float textRight = kWidth - kGutter - design::kIconButtonSize;
     canvas_.Text(kAppName, {textLeft, 9.0f, textRight, 29.0f}, TextStyle::TitleMedium, p.onSurface);
@@ -183,10 +188,11 @@ float Panel::DrawMixerHeader() {
     // is cut. The dot is lit for a connected device, or with two devices for the one the sound plays on.
     constexpr float kChipPadding = 6.0f;
     constexpr float kLineHeight = 18.0f;
-    const float statusLeft = textLeft + 11.0f;
+    const float statusStart = kInset - 4.0f;
+    const float statusLeft = statusStart + 11.0f;
     auto statusLine = [&](float top, const std::wstring& device, const std::wstring& connection, int battery,
                           bool charging, const std::wstring& detail, bool lit) {
-        canvas_.FillCircle({textLeft + 3.0f, top + kLineHeight / 2.0f}, 3.0f, lit ? p.primary : p.outline);
+        canvas_.FillCircle({statusStart + 3.0f, top + kLineHeight / 2.0f}, 3.0f, lit ? p.primary : p.outline);
         const float chipWidth =
             connection.empty() ? 0.0f
                                : std::ceil(canvas_.Measure(connection, TextStyle::LabelSmall)) + 2.0f * kChipPadding;
